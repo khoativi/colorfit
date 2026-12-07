@@ -527,19 +527,19 @@
         onclick="event.stopPropagation()">
 
         <!-- Sheet Header (Compact Mobile App Bar + Quick Bookmark) -->
-        <div class="px-4 sm:px-6 pt-3 sm:pt-4 pb-3 border-b border-slate-100 flex items-center justify-between gap-2.5 shrink-0 bg-white">
+        <div class="px-4 sm:px-6 py-2.5 border-b border-slate-100 flex items-center justify-between gap-2 shrink-0 bg-white">
           <div class="min-w-0 flex-1">
-            <h2 id="sheet-palette-title" class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight break-words"></h2>
-            <div id="sheet-palette-meta" class="flex items-center gap-1.5 flex-wrap mt-1"></div>
+            <h2 id="sheet-palette-title" class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight break-words"></h2>
+            <div id="sheet-palette-meta" class="flex items-center gap-1.5 flex-wrap mt-0.5"></div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button id="sheet-save-btn" type="button" onclick="toggleSaveOpenPalette()" aria-label="Lưu bảng màu"
-              class="w-10 h-10 rounded-full bg-slate-100 hover:bg-indigo-50 text-slate-700 flex items-center justify-center tap-press transition-colors">
-              <span id="sheet-save-icon" class="material-symbols-outlined text-[21px]">bookmark</span>
+              class="w-9 h-9 rounded-full bg-slate-100 hover:bg-indigo-50 text-slate-700 flex items-center justify-center tap-press transition-colors">
+              <span id="sheet-save-icon" class="material-symbols-outlined text-[20px]">bookmark</span>
             </button>
             <button type="button" onclick="closePaletteSheet()" aria-label="Đóng chi tiết bảng màu"
-              class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center tap-press">
-              <span class="material-symbols-outlined text-[22px]">close</span>
+              class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center tap-press">
+              <span class="material-symbols-outlined text-[20px]">close</span>
             </button>
           </div>
         </div>
@@ -1850,96 +1850,117 @@
         const anchorColor = anchorItem ? anchorItem.color : allColors[0];
         const nonAnchor = companions.map(it => it.color);
 
-        // Assign strictly the exact searched + recommended colors to Jacket, Mid, Bottom
-        const defaultJacket = anchorColor;
-        const defaultBottom = nonAnchor[0] || anchorColor;
-        const defaultMid = nonAnchor[1] || nonAnchor[0] || anchorColor;
-
-        const prevGender = (state.sheetPreview && ['men', 'women'].includes(state.sheetPreview.outfitStyle))
-          ? state.sheetPreview.outfitStyle
-          : 'men';
+        const defaultPrimary = anchorColor;
+        const defaultSecondary = nonAnchor[0] || anchorColor;
+        const prevSlide = (state.sheetPreview && typeof state.sheetPreview.slideIdx === 'number')
+          ? state.sheetPreview.slideIdx
+          : 0;
 
         state.sheetPreview = {
           paletteId: pal.paletteId,
           anchor: anchorColor,
           layers: {
-            jacket: defaultJacket,
-            mid: defaultMid,
-            bottom: defaultBottom
+            primary: defaultPrimary,
+            secondary: defaultSecondary
           },
-          activeLayer: 'jacket',
-          outfitStyle: prevGender
+          activeLayer: 'primary',
+          slideIdx: prevSlide
         };
 
         bodyEl.innerHTML = `
-          <!-- TIER 1 (TOP): Full-Bleed Editorial Lookbook Board (Nam / Nữ — Fixed Accessory Colors) -->
-          <section class="bg-[#F6F5F1] border-b border-slate-200/80 px-4 sm:px-6 pt-3 pb-3.5 space-y-2.5">
-            <!-- Single-row Studio Controls: Nam / Nữ + Đảo màu -->
-            <div class="flex items-center justify-between gap-2">
-              <div id="sheet-outfit-style-tabs" class="inline-flex items-center gap-0.5 p-1 rounded-full bg-white/90 border border-slate-200/80 shadow-2xs">
-                <button type="button" data-outfit-style="men" onclick="setSheetOutfitStyle('men')"
-                  class="px-4 py-1 rounded-full text-xs font-extrabold transition-all tap-press whitespace-nowrap">Nam</button>
-                <button type="button" data-outfit-style="women" onclick="setSheetOutfitStyle('women')"
-                  class="px-4 py-1 rounded-full text-xs font-extrabold transition-all tap-press whitespace-nowrap">Nữ</button>
+          <!-- TIER 1 (ZERO-SCROLL VIEWPORT STAGE): Mannequin Carousel + Controls + Color Swatches all fit above the fold -->
+          <section class="bg-white border-b border-slate-100 pt-1.5 pb-3 space-y-2">
+            <!-- Slim Slide Meta Row -->
+            <div class="px-4 sm:px-6 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span id="sheet-slide-counter" class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-slate-50 border border-slate-200/80 text-indigo-700 shrink-0">1 / 3</span>
+                <span id="sheet-slide-title" class="text-xs sm:text-sm font-extrabold text-slate-800 leading-snug">${escapeHtml(MANNEQUIN_SLIDES[prevSlide].title)}</span>
               </div>
-              <button type="button" onclick="rotateSheetLayers()" aria-label="Đảo màu giữa áo khoác, áo trong và quần"
-                class="min-h-[34px] px-3 py-1 rounded-full bg-white border border-slate-200/90 hover:border-indigo-300 text-slate-800 text-xs font-extrabold inline-flex items-center gap-1 tap-press shadow-2xs shrink-0 whitespace-nowrap">
+              <div id="sheet-slide-dots" class="flex items-center gap-1.5 shrink-0">
+                ${MANNEQUIN_SLIDES.map((s, idx) => `
+                  <button type="button" data-dot-idx="${idx}" onclick="goToMannequinSlide(${idx})"
+                    aria-label="Xem mẫu ${escapeHtml(s.title)}"
+                    class="h-1.5 rounded-full transition-all ${idx === prevSlide ? 'w-5 bg-indigo-600' : 'w-1.5 bg-slate-300 hover:bg-slate-400'}"></button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Responsive Viewport-Fitted Swipeable Slide Track (fits alongside swatches without scrolling) -->
+            <div class="relative group">
+              <div id="sheet-mannequin-carousel"
+                onscroll="handleMannequinCarouselScroll()"
+                class="flex overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar"
+                style="scrollbar-width: none; -ms-overflow-style: none;">
+                ${MANNEQUIN_SLIDES.map((slide, idx) => `
+                  <div class="w-full shrink-0 snap-center px-4 sm:px-6 flex items-center justify-center bg-white">
+                    <div class="relative h-[44dvh] min-h-[240px] max-h-[390px] aspect-[2/3] overflow-hidden bg-white flex items-center justify-center">
+                      <canvas id="mannequin-canvas-${slide.id}"
+                        data-slide-idx="${idx}"
+                        class="w-full h-full object-contain block select-none"></canvas>
+                      <div id="mannequin-loader-${slide.id}"
+                        class="absolute inset-0 flex items-center justify-center bg-white text-xs font-bold text-slate-400">
+                        Đang tải ảnh mẫu...
+                      </div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+
+              <!-- Desktop Left / Right Navigation Arrows -->
+              <button type="button" onclick="stepMannequinSlide(-1)" aria-label="Ảnh trước"
+                class="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white border border-slate-200/80 shadow-sm items-center justify-center text-slate-700 tap-press">
+                <span class="material-symbols-outlined text-[19px]">chevron_left</span>
+              </button>
+              <button type="button" onclick="stepMannequinSlide(1)" aria-label="Ảnh tiếp theo"
+                class="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white border border-slate-200/80 shadow-sm items-center justify-center text-slate-700 tap-press">
+                <span class="material-symbols-outlined text-[19px]">chevron_right</span>
+              </button>
+            </div>
+
+            <!-- Compact Control Bar: 2 Garment Selector Pills + Quick Swap Button in 1 Row -->
+            <div class="px-4 sm:px-6 grid grid-cols-[1fr_1fr_auto] gap-1.5 items-center">
+              <div id="sheet-layer-tabs" class="contents">
+                <button type="button" data-layer-key="primary" onclick="selectSheetLayer('primary')"
+                  class="min-h-[36px] px-2.5 py-1 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 tap-press transition-all">
+                  <span data-layer-dot class="w-3 h-3 rounded-full swatch-inset shrink-0"></span>
+                  <span id="sheet-primary-label">${escapeHtml(MANNEQUIN_SLIDES[prevSlide].slots[0].label)}</span>
+                </button>
+                <button type="button" data-layer-key="secondary" onclick="selectSheetLayer('secondary')"
+                  class="min-h-[36px] px-2.5 py-1 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 tap-press transition-all">
+                  <span data-layer-dot class="w-3 h-3 rounded-full swatch-inset shrink-0"></span>
+                  <span id="sheet-secondary-label">${escapeHtml(MANNEQUIN_SLIDES[prevSlide].slots[1].label)}</span>
+                </button>
+              </div>
+              <button type="button" onclick="rotateSheetLayers()" aria-label="Đảo màu giữa hai món đồ" title="Đảo màu"
+                class="min-h-[36px] px-2.5 py-1 rounded-xl bg-slate-50 hover:bg-indigo-50/70 border border-slate-200/80 hover:border-indigo-300 text-slate-800 text-xs font-extrabold inline-flex items-center justify-center gap-1 tap-press shrink-0 whitespace-nowrap">
                 <span class="material-symbols-outlined text-[16px] text-indigo-600">swap_horiz</span>
-                <span>Đảo màu</span>
+                <span>Đảo</span>
               </button>
             </div>
 
-            <!-- White Editorial Lookbook Canvas -->
-            <div id="sheet-outfit-svg" class="w-full rounded-2xl bg-white border border-slate-200/75 shadow-2xs overflow-hidden p-2"></div>
-
-            <!-- 3 Garment Selector Pills (Áo khoác · Áo trong · Quần/Chân váy) -->
-            <div id="sheet-layer-tabs" class="grid grid-cols-3 gap-1.5">
-              <button type="button" data-layer-key="jacket" onclick="selectSheetLayer('jacket')"
-                class="min-h-[36px] px-2.5 py-1 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 tap-press transition-all">
-                <span data-layer-dot class="w-3.5 h-3.5 rounded-full swatch-inset shrink-0"></span>
-                <span>Áo khoác</span>
-              </button>
-              <button type="button" data-layer-key="mid" onclick="selectSheetLayer('mid')"
-                class="min-h-[36px] px-2.5 py-1 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 tap-press transition-all">
-                <span data-layer-dot class="w-3.5 h-3.5 rounded-full swatch-inset shrink-0"></span>
-                <span>Áo trong</span>
-              </button>
-              <button type="button" data-layer-key="bottom" onclick="selectSheetLayer('bottom')"
-                class="min-h-[36px] px-2.5 py-1 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 tap-press transition-all">
-                <span data-layer-dot class="w-3.5 h-3.5 rounded-full swatch-inset shrink-0"></span>
-                <span id="sheet-bottom-layer-label">Quần</span>
-              </button>
-            </div>
-          </section>
-
-          <!-- TIER 1B (THUMB ZONE): Exact Matched Color Swatches -->
-          <section class="px-4 sm:px-6 pt-3.5 pb-4 border-b border-slate-100 bg-white space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <span id="sheet-active-layer-prompt" class="text-xs font-extrabold text-slate-800">Đang chọn màu cho: Áo khoác</span>
-              <span class="text-[11px] font-semibold text-slate-400">Chạm món đồ rồi chọn màu</span>
-            </div>
-            <div id="sheet-preview-chips" class="grid grid-cols-3 gap-2">
+            <!-- Compact Thumb-Zone Color Swatches (Visible Immediately Without Scroll) -->
+            <div id="sheet-preview-chips" class="px-4 sm:px-6 grid grid-cols-3 gap-1.5 pt-0.5">
               ${pal.colorItems.map(it => {
           const c = it.color;
           const isAnchor = it.role === 'anchor';
           return `
                   <button type="button" data-preview-id="${c.id}" onclick="applyColorToActiveLayer('${c.id}')"
-                    class="flex flex-col items-center gap-1.5 p-2.5 rounded-2xl bg-white border border-slate-200/80 hover:border-indigo-300 tap-press transition-all">
+                    class="flex flex-col items-center gap-1 py-2 px-1.5 rounded-xl bg-white border border-slate-200/80 hover:border-indigo-300 tap-press transition-all">
                     <div class="relative">
-                      <span data-swatch-ring class="block w-11 h-11 rounded-xl swatch-inset shadow-xs transition-all" style="background-color: ${c.hex};"></span>
-                      ${isAnchor ? `<span class="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-indigo-950 text-white text-[9px] font-extrabold flex items-center justify-center shadow-xs" title="Màu gốc">★</span>` : ''}
+                      <span data-swatch-ring class="block w-9 h-9 rounded-lg swatch-inset shadow-2xs transition-all" style="background-color: ${c.hex};"></span>
+                      ${isAnchor ? `<span class="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-indigo-950 text-white text-[8px] font-extrabold flex items-center justify-center shadow-xs" title="Màu gốc">★</span>` : ''}
                       <span data-role-pill class="hidden absolute -bottom-1.5 left-1/2 -translate-x-1/2 px-1.5 py-0.2 rounded-full text-[9px] font-extrabold leading-tight whitespace-nowrap"></span>
                     </div>
-                    <span class="text-xs font-bold text-slate-800 text-center leading-tight pt-1 break-words">${escapeHtml(c.name)}</span>
+                    <span class="text-[11px] font-bold text-slate-800 text-center leading-tight pt-1 break-words">${escapeHtml(c.name)}</span>
                   </button>
                 `;
         }).join('')}
             </div>
           </section>
 
-          <!-- TIER 2: Concise Styling Insight -->
-          <div class="px-4 sm:px-6 pt-4 space-y-4">
-            <section class="rounded-2xl bg-slate-50/90 border border-slate-200/75 p-4 space-y-2.5">
+          <!-- TIER 2: Concise Styling Insight (Below the fold on scroll) -->
+          <div class="px-4 sm:px-6 pt-3.5 space-y-3">
+            <section class="rounded-2xl bg-slate-50/90 border border-slate-200/75 p-3.5 space-y-2">
               <div class="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-indigo-700">
                 <span class="material-symbols-outlined text-[16px]">auto_awesome</span>
                 <span>Gợi ý phối bộ đồ</span>
@@ -1958,6 +1979,13 @@
 
       if (backdrop) backdrop.classList.remove('hidden');
       renderSheetProportionBar();
+      // Jump to remembered slide without animation on open
+      requestAnimationFrame(() => {
+        const track = document.getElementById('sheet-mannequin-carousel');
+        if (track && state.sheetPreview && state.sheetPreview.slideIdx > 0) {
+          track.scrollTo({ left: track.clientWidth * state.sheetPreview.slideIdx, behavior: 'auto' });
+        }
+      });
       syncBodyScrollLock();
       syncUrl(pushUrl);
     }
@@ -1981,14 +2009,42 @@
       syncSheetSaveButton();
     }
 
-    const SHEET_LAYER_NAMES = {
-      jacket: 'Áo khoác',
-      mid: 'Áo trong',
-      bottom: 'Quần'
-    };
+    // ==================== REAL-PHOTO MANNEQUIN SLIDES & 1-WEBP BLUE+GREEN ENGINE ====================
+    const MANNEQUIN_SLIDES = [
+      {
+        id: 'dress-jacket',
+        src: 'assets/mannequin/dress-jacket.webp?v=6',
+        title: 'Váy dài & Áo khoác',
+        slots: [
+          { key: 'primary', label: 'Áo khoác' },
+          { key: 'secondary', label: 'Váy dài' }
+        ]
+      },
+      {
+        id: 'shirt-jeans',
+        src: 'assets/mannequin/shirt-jeans.webp?v=6',
+        title: 'Sơ mi & Quần bò',
+        slots: [
+          { key: 'primary', label: 'Áo sơ mi' },
+          { key: 'secondary', label: 'Quần bò' }
+        ]
+      },
+      {
+        id: 'sweatshirt-skirt',
+        src: 'assets/mannequin/sweatshirt-skirt.webp?v=6',
+        title: 'Áo nỉ & Chân váy ngắn',
+        slots: [
+          { key: 'primary', label: 'Áo nỉ' },
+          { key: 'secondary', label: 'Chân váy' }
+        ]
+      }
+    ];
+
+    const mannequinImageCache = {};
+    let mannequinScrollTimer = null;
 
     function selectSheetLayer(layerKey) {
-      if (!state.sheetPreview || !SHEET_LAYER_NAMES[layerKey]) return;
+      if (!state.sheetPreview || !['primary', 'secondary'].includes(layerKey)) return;
       state.sheetPreview.activeLayer = layerKey;
       renderSheetProportionBar();
     }
@@ -1998,39 +2054,132 @@
       if (!sp || !sp.layers) return;
       const color = ColorFitService.getColorById(colorId);
       if (!color) return;
-      sp.layers[sp.activeLayer || 'jacket'] = color;
+      sp.layers[sp.activeLayer || 'primary'] = color;
       renderSheetProportionBar();
     }
 
     function rotateSheetLayers() {
       const sp = state.sheetPreview;
       if (!sp || !sp.layers) return;
-      const { jacket, mid, bottom } = sp.layers;
-      sp.layers = {
-        jacket: bottom,
-        mid: jacket,
-        bottom: mid
-      };
+      const { primary, secondary } = sp.layers;
+      sp.layers = { primary: secondary, secondary: primary };
       renderSheetProportionBar();
+    }
+
+    function goToMannequinSlide(idx) {
+      const track = document.getElementById('sheet-mannequin-carousel');
+      if (!track) return;
+      const clamped = Math.max(0, Math.min(MANNEQUIN_SLIDES.length - 1, idx));
+      track.scrollTo({ left: clamped * track.clientWidth, behavior: 'smooth' });
+      if (state.sheetPreview) {
+        state.sheetPreview.slideIdx = clamped;
+        syncMannequinSlideMeta();
+      }
+    }
+
+    function stepMannequinSlide(delta) {
+      const cur = (state.sheetPreview && state.sheetPreview.slideIdx) || 0;
+      const next = (cur + delta + MANNEQUIN_SLIDES.length) % MANNEQUIN_SLIDES.length;
+      goToMannequinSlide(next);
+    }
+
+    function handleMannequinCarouselScroll() {
+      clearTimeout(mannequinScrollTimer);
+      mannequinScrollTimer = setTimeout(() => {
+        const track = document.getElementById('sheet-mannequin-carousel');
+        if (!track || !track.clientWidth || !state.sheetPreview) return;
+        const idx = Math.max(0, Math.min(MANNEQUIN_SLIDES.length - 1, Math.round(track.scrollLeft / track.clientWidth)));
+        if (idx !== state.sheetPreview.slideIdx) {
+          state.sheetPreview.slideIdx = idx;
+          syncMannequinSlideMeta();
+        }
+      }, 60);
+    }
+
+    function syncMannequinSlideMeta() {
+      const sp = state.sheetPreview;
+      if (!sp) return;
+      const idx = sp.slideIdx || 0;
+      const slide = MANNEQUIN_SLIDES[idx] || MANNEQUIN_SLIDES[0];
+
+      const counterEl = document.getElementById('sheet-slide-counter');
+      const titleEl = document.getElementById('sheet-slide-title');
+      const pLabelEl = document.getElementById('sheet-primary-label');
+      const sLabelEl = document.getElementById('sheet-secondary-label');
+      const promptEl = document.getElementById('sheet-active-layer-prompt');
+
+      if (counterEl) counterEl.textContent = `${idx + 1} / ${MANNEQUIN_SLIDES.length}`;
+      if (titleEl) titleEl.textContent = slide.title;
+      if (pLabelEl) pLabelEl.textContent = slide.slots[0].label;
+      if (sLabelEl) sLabelEl.textContent = slide.slots[1].label;
+      if (promptEl) {
+        const activeLabel = (sp.activeLayer || 'primary') === 'primary' ? slide.slots[0].label : slide.slots[1].label;
+        promptEl.textContent = `Đang chọn màu cho: ${activeLabel}`;
+      }
+
+      const dotsWrap = document.getElementById('sheet-slide-dots');
+      if (dotsWrap) {
+        dotsWrap.querySelectorAll('button[data-dot-idx]').forEach(btn => {
+          const isAct = Number(btn.dataset.dotIdx) === idx;
+          btn.classList.toggle('w-5', isAct);
+          btn.classList.toggle('bg-indigo-600', isAct);
+          btn.classList.toggle('w-1.5', !isAct);
+          btn.classList.toggle('bg-slate-300', !isAct);
+        });
+      }
+
+      // Refresh swatch dock role badges to match current slide's garment names
+      updateSwatchDockBadges();
+    }
+
+    function updateSwatchDockBadges() {
+      const sp = state.sheetPreview;
+      if (!sp || !sp.layers) return;
+      const slide = MANNEQUIN_SLIDES[sp.slideIdx || 0] || MANNEQUIN_SLIDES[0];
+      const activeKey = sp.activeLayer || 'primary';
+      const shortLabels = {
+        primary: slide.slots[0].label,
+        secondary: slide.slots[1].label
+      };
+      const chipsBox = document.getElementById('sheet-preview-chips');
+      const activeColorId = sp.layers[activeKey] ? sp.layers[activeKey].id : null;
+      if (!chipsBox) return;
+
+      chipsBox.querySelectorAll('button[data-preview-id]').forEach(btn => {
+        const cid = btn.dataset.previewId;
+        const isCurrent = cid === activeColorId;
+        const usedLayers = Object.entries(sp.layers)
+          .filter(([, c]) => c && c.id === cid)
+          .map(([k]) => shortLabels[k] || k);
+
+        const ringEl = btn.querySelector('[data-swatch-ring]');
+        const pillEl = btn.querySelector('[data-role-pill]');
+
+        btn.classList.toggle('border-slate-400', isCurrent);
+        btn.classList.toggle('border-slate-200/80', !isCurrent);
+
+        if (ringEl) {
+          ringEl.classList.toggle('ring-2', isCurrent);
+          ringEl.classList.toggle('ring-offset-2', isCurrent);
+          ringEl.classList.toggle('ring-indigo-600', isCurrent);
+        }
+
+        if (pillEl) {
+          if (usedLayers.length > 0) {
+            pillEl.textContent = usedLayers[0];
+            pillEl.className = `absolute -bottom-1.5 left-1/2 -translate-x-1/2 px-1.5 py-0.2 rounded-full text-[9px] font-extrabold leading-tight whitespace-nowrap ${isCurrent ? 'bg-indigo-600 text-white' : 'bg-slate-700 text-white'}`;
+          } else {
+            pillEl.className = 'hidden';
+          }
+        }
+      });
     }
 
     function renderSheetProportionBar() {
       const sp = state.sheetPreview;
       if (!sp || !sp.layers) return;
 
-      const activeKey = sp.activeLayer || 'jacket';
-      const bottomName = sp.outfitStyle === 'women' ? 'Chân váy' : 'Quần';
-
-      const bottomLabelEl = document.getElementById('sheet-bottom-layer-label');
-      if (bottomLabelEl) bottomLabelEl.textContent = bottomName;
-
-      const promptEl = document.getElementById('sheet-active-layer-prompt');
-      if (promptEl) {
-        const displayLayerName = activeKey === 'bottom' ? bottomName : SHEET_LAYER_NAMES[activeKey];
-        promptEl.textContent = `Đang chọn màu cho: ${displayLayerName}`;
-      }
-
-      // Update 3 garment selector pills
+      const activeKey = sp.activeLayer || 'primary';
       const layerTabs = document.getElementById('sheet-layer-tabs');
       if (layerTabs) {
         layerTabs.querySelectorAll('button[data-layer-key]').forEach(btn => {
@@ -2049,298 +2198,403 @@
         });
       }
 
-      const shortLabels = { jacket: 'Khoác', mid: 'Áo', bottom: bottomName };
-      const chipsBox = document.getElementById('sheet-preview-chips');
-      const activeColorId = sp.layers[activeKey] ? sp.layers[activeKey].id : null;
-      if (chipsBox) {
-        chipsBox.querySelectorAll('button[data-preview-id]').forEach(btn => {
-          const cid = btn.dataset.previewId;
-          const isCurrent = cid === activeColorId;
-          const usedLayers = Object.entries(sp.layers)
-            .filter(([, c]) => c && c.id === cid)
-            .map(([k]) => shortLabels[k] || k);
+      syncMannequinSlideMeta();
+      renderAllMannequinSlides();
+    }
 
-          const ringEl = btn.querySelector('[data-swatch-ring]');
-          const pillEl = btn.querySelector('[data-role-pill]');
+    function hexToRgbTuple(hex) {
+      const clean = (hex || '#1B2845').replace('#', '');
+      const n = parseInt(clean.length === 6 ? clean : '1B2845', 16);
+      return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    }
 
-          btn.classList.toggle('border-slate-400', isCurrent);
-          btn.classList.toggle('border-slate-200/80', !isCurrent);
+    function blurMask1Pass(mask, w, h) {
+      const tmp = new Float32Array(w * h);
+      const out = new Float32Array(w * h);
+      for (let y = 0; y < h; y++) {
+        const row = y * w;
+        tmp[row] = mask[row];
+        tmp[row + w - 1] = mask[row + w - 1];
+        for (let x = 1; x < w - 1; x++) {
+          const p = row + x;
+          tmp[p] = (mask[p - 1] + mask[p] * 2 + mask[p + 1]) * 0.25;
+        }
+      }
+      for (let x = 0; x < w; x++) {
+        out[x] = tmp[x];
+        out[(h - 1) * w + x] = tmp[(h - 1) * w + x];
+      }
+      for (let y = 1; y < h - 1; y++) {
+        const row = y * w;
+        for (let x = 0; x < w; x++) {
+          const p = row + x;
+          out[p] = (tmp[p - w] + tmp[p] * 2 + tmp[p + w]) * 0.25;
+        }
+      }
+      return out;
+    }
 
-          if (ringEl) {
-            ringEl.classList.toggle('ring-2', isCurrent);
-            ringEl.classList.toggle('ring-offset-2', isCurrent);
-            ringEl.classList.toggle('ring-indigo-600', isCurrent);
-          }
+    function liftStudioBackdropToWhite(src, w, h) {
+      const len = w * h;
+      // Erase faint corner watermark in bottom-right (bottom 7% x right 10%) using top-left studio tone
+      const bgR = src[40], bgG = src[41], bgB = src[42];
+      const wy0 = Math.floor(h * 0.93), wx0 = Math.floor(w * 0.90);
+      for (let y = wy0; y < h; y++) {
+        const row = y * w;
+        for (let x = wx0; x < w; x++) {
+          const i = (row + x) * 4;
+          src[i] = bgR; src[i + 1] = bgG; src[i + 2] = bgB;
+        }
+      }
 
-          if (pillEl) {
-            if (usedLayers.length > 0) {
-              pillEl.textContent = usedLayers[0];
-              pillEl.className = `absolute -bottom-1.5 left-1/2 -translate-x-1/2 px-1.5 py-0.2 rounded-full text-[9px] font-extrabold leading-tight whitespace-nowrap ${isCurrent ? 'bg-indigo-600 text-white' : 'bg-slate-700 text-white'}`;
-            } else {
-              pillEl.className = 'hidden';
+      const visited = new Uint8Array(len);
+      const bgRaw = new Float32Array(len);
+      const queue = new Int32Array(len);
+      let head = 0, tail = 0;
+
+      const isBg = (p) => {
+        const i = p * 4;
+        const r = src[i], g = src[i + 1], b = src[i + 2];
+        const ch = Math.max(r, g, b) - Math.min(r, g, b);
+        const lu = 0.299 * r + 0.587 * g + 0.114 * b;
+        return lu >= 224 && ch <= 12;
+      };
+      const push = (p) => {
+        if (!visited[p] && isBg(p)) {
+          visited[p] = 1;
+          bgRaw[p] = 1;
+          queue[tail++] = p;
+        }
+      };
+
+      for (let x = 0; x < w; x++) { push(x); push((h - 1) * w + x); }
+      for (let y = 1; y < h - 1; y++) { push(y * w); push(y * w + (w - 1)); }
+
+      while (head < tail) {
+        const p = queue[head++];
+        const x = p % w;
+        const y = (p - x) / w;
+        if (x > 0) push(p - 1);
+        if (x < w - 1) push(p + 1);
+        if (y > 0) push(p - w);
+        if (y < h - 1) push(p + w);
+      }
+
+      const bgSmooth = blurMask1Pass(bgRaw, w, h);
+      for (let p = 0; p < len; p++) {
+        const bw = bgSmooth[p];
+        if (bw <= 0.01) continue;
+        const i = p * 4;
+        const r = src[i], g = src[i + 1], b = src[i + 2];
+        const lu = 0.299 * r + 0.587 * g + 0.114 * b;
+        const lf = lu >= 230 ? 1 : Math.max(0, (lu - 218) / 12);
+        const lift = bw * lf;
+        if (lift > 0) {
+          src[i] = Math.round(r + (255 - r) * lift);
+          src[i + 1] = Math.round(g + (255 - g) * lift);
+          src[i + 2] = Math.round(b + (255 - b) * lift);
+        }
+      }
+
+      // Dilate bgRaw by 2px so outer silhouette edge pixels know exact #FFFFFF background
+      const nearBg = new Uint8Array(len);
+      for (let y = 2; y < h - 2; y++) {
+        const row = y * w;
+        for (let x = 2; x < w - 2; x++) {
+          if (bgRaw[row + x] > 0.5) {
+            for (let dy = -2; dy <= 2; dy++) {
+              const rOff = (y + dy) * w + x;
+              nearBg[rOff - 2] = 1; nearBg[rOff - 1] = 1; nearBg[rOff] = 1;
+              nearBg[rOff + 1] = 1; nearBg[rOff + 2] = 1;
             }
           }
-        });
+        }
+      }
+      return nearBg;
+    }
+
+    function loadMannequinImage(slide) {
+      if (mannequinImageCache[slide.id]) {
+        return Promise.resolve(mannequinImageCache[slide.id]);
+      }
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => {
+          const w = 800;
+          const h = Math.round((img.naturalHeight / img.naturalWidth) * w);
+          const off = document.createElement("canvas");
+          off.width = w;
+          off.height = h;
+          const ctx = off.getContext("2d", { willReadFrequently: true });
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = "high";
+          ctx.drawImage(img, 0, 0, w, h);
+          const src = ctx.getImageData(0, 0, w, h).data;
+
+          // 1. Unify studio backdrop to pure #FFFFFF seamlessly matching the app
+          const nearBg = liftStudioBackdropToWhite(src, w, h);
+
+          // 2. Continuous Blue (Top) & Green (Bottom) weights — zero overlap with skin/hair/accessories!
+          const len = w * h;
+          const mask0 = new Float32Array(len);
+          const mask1 = new Float32Array(len);
+          let sumL0 = 0, sumMin0 = 0, cnt0 = 0;
+          let sumL1 = 0, sumMin1 = 0, cnt1 = 0;
+
+          for (let p = 0; p < len; p++) {
+            const i = p * 4;
+            const r = src[i], g = src[i + 1], b = src[i + 2];
+            const rf = r / 255, gf = g / 255, bf = b / 255;
+            const mx = Math.max(rf, gf, bf);
+            const mn = Math.min(rf, gf, bf);
+            const d = mx - mn;
+            if (d < 0.012 || mx <= 0.04) continue;
+            const s = d / mx;
+            // Block low-saturation cool reflections on glossy black leather bags/straps,
+            // while keeping high-saturation deep blue/green fabric shadow creases (under collar, cuffs, waist)!
+            if (mx < 0.35 && s < 0.34) continue;
+            if (s <= 0.06) continue;
+
+            let hue = 0;
+            if (mx === rf) hue = ((gf - bf) / d + (gf < bf ? 6 : 0)) * 60;
+            else if (mx === gf) hue = ((bf - rf) / d + 2) * 60;
+            else hue = ((rf - gf) / d + 4) * 60;
+
+            const satW = s >= 0.22 ? 1 : (s - 0.06) / 0.16;
+
+            // Smooth Cyan handoff between Green (105..196 deg) and Blue (168..265 deg)
+            let hBlue = 0;
+            if (hue >= 168 && hue < 196) hBlue = (hue - 168) / 28;
+            else if (hue >= 196 && hue <= 245) hBlue = 1;
+            else if (hue > 245 && hue < 265) hBlue = (265 - hue) / 20;
+
+            let hGreen = 0;
+            if (hue >= 105 && hue < 125) hGreen = (hue - 105) / 20;
+            else if (hue >= 125 && hue <= 168) hGreen = 1;
+            else if (hue > 168 && hue < 196) hGreen = (196 - hue) / 28;
+
+            const w0 = satW * hBlue;
+            const w1 = satW * hGreen;
+            if (w0 > 0) {
+              mask0[p] = w0;
+              if (w0 > 0.85) {
+                sumL0 += 0.299 * r + 0.587 * g + 0.114 * b;
+                sumMin0 += r;
+                cnt0++;
+              }
+            }
+            if (w1 > 0) {
+              mask1[p] = w1;
+              if (w1 > 0.85) {
+                sumL1 += 0.299 * r + 0.587 * g + 0.114 * b;
+                sumMin1 += r;
+                cnt1++;
+              }
+            }
+          }
+
+          const refL0 = cnt0 > 0 ? sumL0 / cnt0 : 110;
+          const refL1 = cnt1 > 0 ? sumL1 / cnt1 : 115;
+          const denom0 = Math.max(40, 255 - (cnt0 > 0 ? sumMin0 / cnt0 : 45));
+          const denom1 = Math.max(40, 255 - (cnt1 > 0 ? sumMin1 / cnt1 : 40));
+
+          // 3. Exact linear alpha boost ONLY on bright silhouette pixels adjacent to #FFFFFF backdrop
+          for (let p = 0; p < len; p++) {
+            if (!nearBg[p]) continue;
+            const w0 = mask0[p], w1 = mask1[p];
+            if (w0 <= 0.02 && w1 <= 0.02) continue;
+            const i = p * 4;
+            const r = src[i], g = src[i + 1], b = src[i + 2];
+            const mx = Math.max(r, g, b);
+            const mn = Math.min(r, g, b);
+            if (mx < 180 || mn >= 253) continue;
+            if (w0 >= w1) {
+              const est = Math.max(0, Math.min(1, (255 - mn) / denom0));
+              if (est > mask0[p]) mask0[p] = est;
+            } else {
+              const est = Math.max(0, Math.min(1, (255 - mn) / denom1));
+              if (est > mask1[p]) mask1[p] = est;
+            }
+          }
+
+          // 4. Fill 1-2px deep shadow creases sandwiched between garment pixels (e.g. under jacket waist hem)
+          for (let pass = 0; pass < 2; pass++) {
+            for (let y = 1; y < h - 1; y++) {
+              const row = y * w;
+              for (let x = 1; x < w - 1; x++) {
+                const p = row + x;
+                if (mask0[p] + mask1[p] >= 0.5) continue;
+                const i = p * 4;
+                const mx = Math.max(src[i], src[i + 1], src[i + 2]);
+                if (mx > 85) continue; // only deep dark crease shadows
+                const l = mask0[p - 1] + mask1[p - 1] > 0.5;
+                const r = mask0[p + 1] + mask1[p + 1] > 0.5;
+                const u = mask0[p - w] + mask1[p - w] > 0.5;
+                const d = mask0[p + w] + mask1[p + w] > 0.5;
+                if ((l && r) || (u && d) || ((l ? 1 : 0) + (r ? 1 : 0) + (u ? 1 : 0) + (d ? 1 : 0) >= 3)) {
+                  const s0 = mask0[p - 1] + mask0[p + 1] + mask0[p - w] + mask0[p + w];
+                  const s1 = mask1[p - 1] + mask1[p + 1] + mask1[p - w] + mask1[p + w];
+                  const tot = s0 + s1;
+                  if (tot > 0) {
+                    mask0[p] = s0 / tot;
+                    mask1[p] = s1 / tot;
+                  }
+                }
+              }
+            }
+          }
+
+          const entry = { w, h, src, mask0, mask1, nearBg, refL0, refL1 };
+          mannequinImageCache[slide.id] = entry;
+          resolve(entry);
+        };
+        img.onerror = reject;
+        img.src = slide.src;
+      });
+    }
+
+    function applyFabricRecolorPixel(pixL, refL, tr, tg, tb) {
+      const targetL = (0.299 * tr + 0.587 * tg + 0.114 * tb) / 255;
+      const rel = Math.max(0.35, Math.min(1.45, pixL / Math.max(refL, 1)));
+
+      if (targetL > 0.82) {
+        // Pure White / Cream: crisp bright white with soft natural grey fabric folds
+        const shade = 0.80 + 0.20 * Math.min(1.12, rel);
+        return [
+          Math.min(255, Math.round(tr * shade)),
+          Math.min(255, Math.round(tg * shade)),
+          Math.min(255, Math.round(tb * shade))
+        ];
+      }
+      if (targetL < 0.16) {
+        // Jet Black / Midnight: deep dark base + crisp specular fold highlights
+        const sheen = Math.max(0, (rel - 0.88) * 38);
+        const s = 0.52 + 0.48 * rel;
+        return [
+          Math.max(0, Math.min(255, Math.round(tr * s + sheen))),
+          Math.max(0, Math.min(255, Math.round(tg * s + sheen))),
+          Math.max(0, Math.min(255, Math.round(tb * s + sheen)))
+        ];
+      }
+      // Rich & Medium clothing colors: preserve true HEX at median luminance + natural folds
+      const shade = 0.16 + 0.84 * rel;
+      return [
+        Math.max(0, Math.min(255, Math.round(tr * shade))),
+        Math.max(0, Math.min(255, Math.round(tg * shade))),
+        Math.max(0, Math.min(255, Math.round(tb * shade)))
+      ];
+    }
+
+    function paintMannequinSlide(slide, entry, primaryHex, secondaryHex) {
+      const canvas = document.getElementById(`mannequin-canvas-${slide.id}`);
+      const loader = document.getElementById(`mannequin-loader-${slide.id}`);
+      if (!canvas || !entry) return;
+
+      if (canvas.width !== entry.w || canvas.height !== entry.h) {
+        canvas.width = entry.w;
+        canvas.height = entry.h;
       }
 
-      renderSheetOutfitFlatlay();
+      const ctx = canvas.getContext("2d");
+      const out = ctx.createImageData(entry.w, entry.h);
+      const dst = out.data;
+      const src = entry.src;
+      const m0 = entry.mask0;
+      const m1 = entry.mask1;
+      const nearBg = entry.nearBg;
+      const [r0, g0, b0] = hexToRgbTuple(primaryHex);
+      const [r1, g1, b1] = hexToRgbTuple(secondaryHex);
+      const light0 = (0.299 * r0 + 0.587 * g0 + 0.114 * b0) / 255 > 0.65;
+      const light1 = (0.299 * r1 + 0.587 * g1 + 0.114 * b1) / 255 > 0.65;
+      const len = entry.w * entry.h;
+
+      for (let p = 0; p < len; p++) {
+        const i = p * 4;
+        const sr = src[i], sg = src[i + 1], sb = src[i + 2];
+        let w0 = m0[p];
+        let w1 = m1[p];
+
+        if (w0 === 0 && w1 === 0) {
+          dst[i] = sr;
+          dst[i + 1] = sg;
+          dst[i + 2] = sb;
+          dst[i + 3] = 255;
+          continue;
+        }
+
+        // For light target colors (White, Cream, Beige, Pastel), apply gamma coverage boost
+        // on partial edge pixels so the original darker Blue/Green edge never leaves a dark rim!
+        if (light0 && w0 > 0 && w0 < 1) w0 = Math.pow(w0, 0.58);
+        if (light1 && w1 > 0 && w1 < 1) w1 = Math.pow(w1, 0.58);
+
+        const pixL = 0.299 * sr + 0.587 * sg + 0.114 * sb;
+        const sumW = w0 + w1;
+        let a0 = w0, a1 = w1, bgW = 1 - sumW;
+        if (sumW >= 0.99) {
+          a0 = w0 / sumW;
+          a1 = w1 / sumW;
+          bgW = 0;
+        }
+
+        let fr = 0, fg = 0, fb = 0;
+        if (a0 > 0) {
+          const [nr, ng, nb] = applyFabricRecolorPixel(pixL, entry.refL0, r0, g0, b0);
+          fr += nr * a0;
+          fg += ng * a0;
+          fb += nb * a0;
+        }
+        if (a1 > 0) {
+          const [nr, ng, nb] = applyFabricRecolorPixel(pixL, entry.refL1, r1, g1, b1);
+          fr += nr * a1;
+          fg += ng * a1;
+          fb += nb * a1;
+        }
+        if (bgW > 0) {
+          if (nearBg[p]) {
+            fr += 255 * bgW;
+            fg += 255 * bgW;
+            fb += 255 * bgW;
+          } else {
+            // Against skin/cuffs/hem on light garments, softly lift darkened Blue/Green edge tint
+            const isLightEdge = (light0 && a0 > 0) || (light1 && a1 > 0);
+            if (isLightEdge && pixL > 85) {
+              const lift = Math.min(0.45, (a0 + a1) * 0.55);
+              const mxCh = Math.max(sr, sg, sb);
+              fr += (sr + (mxCh - sr) * lift) * bgW;
+              fg += (sg + (mxCh - sg) * lift) * bgW;
+              fb += (sb + (mxCh - sb) * lift) * bgW;
+            } else {
+              fr += sr * bgW;
+              fg += sg * bgW;
+              fb += sb * bgW;
+            }
+          }
+        }
+
+        dst[i] = Math.max(0, Math.min(255, Math.round(fr)));
+        dst[i + 1] = Math.max(0, Math.min(255, Math.round(fg)));
+        dst[i + 2] = Math.max(0, Math.min(255, Math.round(fb)));
+        dst[i + 3] = 255;
+      }
+
+      ctx.putImageData(out, 0, 0);
+      if (loader) loader.classList.add("hidden");
     }
 
-    function setSheetOutfitStyle(styleKey) {
-      if (!state.sheetPreview) return;
-      state.sheetPreview.outfitStyle = styleKey;
-      renderSheetProportionBar();
-    }
-
-    function getGarmentDetailTokens(hex) {
-      const light = ColorFitService.isLightColor(hex);
-      return {
-        stroke: light ? 'rgba(15, 23, 42, 0.24)' : 'rgba(255, 255, 255, 0.22)',
-        seam: light ? 'rgba(15, 23, 42, 0.16)' : 'rgba(255, 255, 255, 0.18)',
-        inner: light ? 'rgba(15, 23, 42, 0.08)' : 'rgba(0, 0, 0, 0.28)',
-        button: light ? 'rgba(15, 23, 42, 0.36)' : 'rgba(255, 255, 255, 0.56)',
-        crease: light ? 'rgba(15, 23, 42, 0.10)' : 'rgba(255, 255, 255, 0.13)'
-      };
-    }
-
-    function renderSheetOutfitFlatlay() {
-      const svgBox = document.getElementById('sheet-outfit-svg');
+    function renderAllMannequinSlides() {
       const sp = state.sheetPreview;
-      if (!svgBox || !sp || !sp.layers) return;
+      if (!sp || !sp.layers) return;
+      const pHex = sp.layers.primary.hex;
+      const sHex = sp.layers.secondary.hex;
 
-      const tabs = document.getElementById('sheet-outfit-style-tabs');
-      if (tabs) {
-        tabs.querySelectorAll('button[data-outfit-style]').forEach(btn => {
-          const active = btn.dataset.outfitStyle === sp.outfitStyle;
-          btn.classList.toggle('bg-white', active);
-          btn.classList.toggle('text-indigo-700', active);
-          btn.classList.toggle('shadow-xs', active);
-          btn.classList.toggle('text-slate-600', !active);
-        });
-      }
-
-      const { jacket, mid, bottom } = sp.layers;
-      const activeKey = sp.activeLayer || 'jacket';
-      const isWomen = sp.outfitStyle === 'women';
-
-      const jT = getGarmentDetailTokens(jacket.hex);
-      const mT = getGarmentDetailTokens(mid.hex);
-      const bT = getGarmentDetailTokens(bottom.hex);
-
-      const itemFilter = (k) => activeKey === k ? 'url(#fl-shadow-active)' : 'url(#fl-shadow)';
-      const itemScale = (k, cx, cy) => activeKey === k
-        ? `translate(${cx}, ${cy}) scale(1.075) translate(${-cx}, ${-cy})`
-        : '';
-
-      const sharedDefs = `
-        <defs>
-          <filter id="fl-shadow" x="-16%" y="-14%" width="132%" height="132%">
-            <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08" />
-          </filter>
-          <filter id="fl-shadow-active" x="-24%" y="-20%" width="148%" height="148%">
-            <feDropShadow dx="0" dy="14" stdDeviation="11" flood-color="#0f172a" flood-opacity="0.22" />
-          </filter>
-        </defs>
-      `;
-
-      let jacketSvg = '';
-      let midSvg = '';
-      let bottomSvg = '';
-      let accessoriesSvg = '';
-
-      if (!isWomen) {
-        // ==================== NAM (MEN'S LOOKBOOK) ====================
-        // 1. Men's Smart Bomber Jacket (Top-Left)
-        jacketSvg = `
-          <g onclick="selectSheetLayer('jacket')" class="cursor-pointer" filter="${itemFilter('jacket')}" transform="${itemScale('jacket', 130, 108)} translate(22, 16)">
-            <path d="M56 26 L16 144 Q14 152 22 155 L42 160 Q48 161 50 154 L70 84 Z"
-              fill="${jacket.hex}" stroke="${jT.stroke}" stroke-width="1.35" stroke-linejoin="round" />
-            <path d="M160 26 L200 144 Q202 152 194 155 L174 160 Q168 161 166 154 L146 84 Z"
-              fill="${jacket.hex}" stroke="${jT.stroke}" stroke-width="1.35" stroke-linejoin="round" />
-            <path d="M56 26 L82 14 H134 L160 26 L156 176 H60 Z"
-              fill="${jacket.hex}" stroke="${jT.stroke}" stroke-width="1.35" stroke-linejoin="round" />
-            <path d="M82 14 L108 32 L92 42 L74 26 Z" fill="${jacket.hex}" stroke="${jT.stroke}" stroke-width="1.2" stroke-linejoin="round" />
-            <path d="M134 14 L108 32 L124 42 L142 26 Z" fill="${jacket.hex}" stroke="${jT.stroke}" stroke-width="1.2" stroke-linejoin="round" />
-            <line x1="108" y1="32" x2="108" y2="176" stroke="${jT.seam}" stroke-width="1.5" />
-            <line x1="60" y1="162" x2="156" y2="162" stroke="${jT.seam}" stroke-width="1.3" />
-            <line x1="20" y1="142" x2="45" y2="148" stroke="${jT.seam}" stroke-width="1.3" />
-            <line x1="196" y1="142" x2="171" y2="148" stroke="${jT.seam}" stroke-width="1.3" />
-            <line x1="72" y1="126" x2="84" y2="148" stroke="${jT.seam}" stroke-width="1.6" stroke-linecap="round" />
-            <line x1="144" y1="126" x2="132" y2="148" stroke="${jT.seam}" stroke-width="1.6" stroke-linecap="round" />
-          </g>
-        `;
-
-        // 2. Men's Button-Down Shirt (Top-Right)
-        midSvg = `
-          <g onclick="selectSheetLayer('mid')" class="cursor-pointer" filter="${itemFilter('mid')}" transform="${itemScale('mid', 380, 96)} translate(274, 10)">
-            <path d="M56 24 L18 134 L40 142 L66 74 Z" fill="${mid.hex}" stroke="${mT.stroke}" stroke-width="1.35" stroke-linejoin="round" />
-            <path d="M156 24 L194 134 L172 142 L146 74 Z" fill="${mid.hex}" stroke="${mT.stroke}" stroke-width="1.35" stroke-linejoin="round" />
-            <path d="M56 24 L82 14 Q106 28 130 14 L156 24 L152 166 Q106 174 60 166 Z"
-              fill="${mid.hex}" stroke="${mT.stroke}" stroke-width="1.35" stroke-linejoin="round" />
-            <path d="M82 14 L106 32 L92 42 L74 24 Z" fill="${mid.hex}" stroke="${mT.stroke}" stroke-width="1.2" stroke-linejoin="round" />
-            <path d="M130 14 L106 32 L120 42 L138 24 Z" fill="${mid.hex}" stroke="${mT.stroke}" stroke-width="1.2" stroke-linejoin="round" />
-            <line x1="106" y1="32" x2="106" y2="168" stroke="${mT.seam}" stroke-width="1.2" />
-            <circle cx="106" cy="54" r="2" fill="${mT.button}" />
-            <circle cx="106" cy="82" r="2" fill="${mT.button}" />
-            <circle cx="106" cy="110" r="2" fill="${mT.button}" />
-            <circle cx="106" cy="138" r="2" fill="${mT.button}" />
-            <path d="M118 66 H138 V84 L128 89 L118 84 Z" fill="none" stroke="${mT.seam}" stroke-width="1.1" />
-          </g>
-        `;
-
-        // 3. Men's Tailored Trousers (Bottom-Right)
-        bottomSvg = `
-          <g onclick="selectSheetLayer('bottom')" class="cursor-pointer" filter="${itemFilter('bottom')}" transform="${itemScale('bottom', 380, 272)} translate(314, 172)">
-            <path d="M18 6 H114 L122 192 H84 L66 78 L48 192 H10 Z"
-              fill="${bottom.hex}" stroke="${bT.stroke}" stroke-width="1.35" stroke-linejoin="round" />
-            <line x1="17" y1="20" x2="115" y2="20" stroke="${bT.seam}" stroke-width="1.3" />
-            <circle cx="66" cy="13" r="2.4" fill="${bT.button}" />
-            <path d="M66 20 V60 Q66 65 60 65" fill="none" stroke="${bT.seam}" stroke-width="1.2" />
-            <path d="M18 28 Q32 36 30 56" fill="none" stroke="${bT.seam}" stroke-width="1.2" />
-            <path d="M114 28 Q100 36 102 56" fill="none" stroke="${bT.seam}" stroke-width="1.2" />
-            <line x1="38" y1="44" x2="30" y2="186" stroke="${bT.crease}" stroke-width="1.5" />
-            <line x1="94" y1="44" x2="102" y2="186" stroke="${bT.crease}" stroke-width="1.5" />
-          </g>
-        `;
-
-        // 4. Men's FIXED-COLOR Accessories (White Sneakers + Black Crossbody Clutch + Brown Leather Watch)
-        accessoriesSvg = `
-          <g filter="url(#fl-shadow)" transform="translate(22, 212)">
-            <!-- White Clean Sneakers -->
-            <g>
-              <path d="M10 38 C10 22 18 10 30 10 L44 20 C54 20 74 24 88 32 C94 36 96 42 94 46 H10 Z"
-                fill="#F5F4F0" stroke="#CBD5E1" stroke-width="1.3" stroke-linejoin="round" />
-              <rect x="8" y="44" width="88" height="10" rx="4.5" fill="#E8E4DC" stroke="#CBD5E1" stroke-width="1.1" />
-              <line x1="46" y1="22" x2="52" y2="28" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" />
-              <line x1="55" y1="24" x2="61" y2="30" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" />
-              <g transform="translate(18, 22)">
-                <path d="M10 38 C10 22 18 10 30 10 L44 20 C54 20 74 24 88 32 C94 36 96 42 94 46 H10 Z"
-                  fill="#F5F4F0" stroke="#CBD5E1" stroke-width="1.3" stroke-linejoin="round" />
-                <rect x="8" y="44" width="88" height="10" rx="4.5" fill="#E8E4DC" stroke="#CBD5E1" stroke-width="1.1" />
-                <line x1="46" y1="22" x2="52" y2="28" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" />
-                <line x1="55" y1="24" x2="61" y2="30" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" />
-              </g>
-            </g>
-            <!-- Black Structured Men's Crossbody / Clutch -->
-            <g transform="translate(132, 6)">
-              <rect x="4" y="16" width="66" height="54" rx="8" fill="#222225" stroke="#3F3F46" stroke-width="1.2" />
-              <path d="M4 30 H70" stroke="#52525B" stroke-width="1.2" />
-              <rect x="31" y="27" width="12" height="6" rx="2" fill="#CBD5E1" />
-              <path d="M16 16 C16 4 58 4 58 16" fill="none" stroke="#222225" stroke-width="3.5" stroke-linecap="round" />
-            </g>
-            <!-- Classic Brown Leather Men's Watch -->
-            <g transform="translate(216, 4)">
-              <rect x="11" y="2" width="14" height="24" rx="4" fill="#5C4033" stroke="#3E2723" stroke-width="1.1" />
-              <rect x="11" y="58" width="14" height="26" rx="4" fill="#5C4033" stroke="#3E2723" stroke-width="1.1" />
-              <circle cx="18" cy="42" r="16" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2.2" />
-              <circle cx="18" cy="42" r="12.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
-              <line x1="18" y1="42" x2="18" y2="34" stroke="#1E293B" stroke-width="1.8" stroke-linecap="round" />
-              <line x1="18" y1="42" x2="24" y2="45" stroke="#475569" stroke-width="1.4" stroke-linecap="round" />
-              <circle cx="18" cy="42" r="1.8" fill="#1E293B" />
-            </g>
-          </g>
-        `;
-      } else {
-        // ==================== NỮ (WOMEN'S LOOKBOOK) ====================
-        // 1. Women's Tailored Blazer / Cardigan (Top-Left)
-        jacketSvg = `
-          <g onclick="selectSheetLayer('jacket')" class="cursor-pointer" filter="${itemFilter('jacket')}" transform="${itemScale('jacket', 130, 108)} translate(22, 16)">
-            <path d="M58 24 L22 142 Q20 150 28 152 L46 156 L68 82 Z"
-              fill="${jacket.hex}" stroke="${jT.stroke}" stroke-width="1.35" stroke-linejoin="round" />
-            <path d="M158 24 L194 142 Q196 150 188 152 L170 156 L148 82 Z"
-              fill="${jacket.hex}" stroke="${jT.stroke}" stroke-width="1.35" stroke-linejoin="round" />
-            <path d="M58 24 L84 14 L108 66 L132 14 L158 24 L150 178 Q108 184 66 178 Z"
-              fill="${jacket.hex}" stroke="${jT.stroke}" stroke-width="1.35" stroke-linejoin="round" />
-            <!-- Soft Notched Blazer Lapels -->
-            <path d="M84 14 L74 44 L86 52 L80 62 L108 98" fill="none" stroke="${jT.seam}" stroke-width="1.4" stroke-linejoin="round" />
-            <path d="M132 14 L142 44 L130 52 L136 62 L108 98" fill="none" stroke="${jT.seam}" stroke-width="1.4" stroke-linejoin="round" />
-            <circle cx="108" cy="112" r="2.6" fill="${jT.button}" />
-            <circle cx="108" cy="136" r="2.6" fill="${jT.button}" />
-            <line x1="74" y1="146" x2="94" y2="146" stroke="${jT.seam}" stroke-width="1.5" stroke-linecap="round" />
-            <line x1="122" y1="146" x2="142" y2="146" stroke="${jT.seam}" stroke-width="1.5" stroke-linecap="round" />
-          </g>
-        `;
-
-        // 2. Women's Soft V-Neck Blouse (Top-Right)
-        midSvg = `
-          <g onclick="selectSheetLayer('mid')" class="cursor-pointer" filter="${itemFilter('mid')}" transform="${itemScale('mid', 380, 96)} translate(274, 12)">
-            <path d="M74 14 L106 50 L138 14 L162 26 L186 104 L164 112 L148 66 L144 162 Q106 170 68 162 L64 66 L48 112 L26 104 L50 26 Z"
-              fill="${mid.hex}" stroke="${mT.stroke}" stroke-width="1.35" stroke-linejoin="round" />
-            <path d="M74 14 L106 50 L138 14" fill="none" stroke="${mT.stroke}" stroke-width="2" stroke-linejoin="round" />
-            <path d="M86 80 Q82 120 84 158" fill="none" stroke="${mT.crease}" stroke-width="1.6" stroke-linecap="round" />
-            <path d="M126 80 Q130 120 128 158" fill="none" stroke="${mT.crease}" stroke-width="1.6" stroke-linecap="round" />
-          </g>
-        `;
-
-        // 3. Women's A-Line Midi Skirt (Bottom-Right)
-        bottomSvg = `
-          <g onclick="selectSheetLayer('bottom')" class="cursor-pointer" filter="${itemFilter('bottom')}" transform="${itemScale('bottom', 380, 272)} translate(306, 178)">
-            <path d="M36 6 H112 L144 182 Q74 192 4 182 Z"
-              fill="${bottom.hex}" stroke="${bT.stroke}" stroke-width="1.35" stroke-linejoin="round" />
-            <line x1="34" y1="20" x2="114" y2="20" stroke="${bT.seam}" stroke-width="1.4" />
-            <line x1="54" y1="22" x2="36" y2="180" stroke="${bT.crease}" stroke-width="1.6" />
-            <line x1="74" y1="22" x2="74" y2="184" stroke="${bT.crease}" stroke-width="1.6" />
-            <line x1="94" y1="22" x2="112" y2="180" stroke="${bT.crease}" stroke-width="1.6" />
-          </g>
-        `;
-
-        // 4. Women's FIXED-COLOR Accessories (Cream Pointed Flats + Black Gold-Clasp Handbag + Gold Watch)
-        accessoriesSvg = `
-          <g filter="url(#fl-shadow)" transform="translate(22, 212)">
-            <!-- Cream Nude Pointed Flats -->
-            <g>
-              <path d="M10 38 C10 22 20 16 30 20 L44 38 C56 40 76 38 94 46 C98 48 96 54 88 56 H14 C10 56 8 48 10 38 Z"
-                fill="#E8DAC8" stroke="#C7B6A0" stroke-width="1.2" stroke-linejoin="round" />
-              <line x1="14" y1="56" x2="90" y2="56" stroke="#A69580" stroke-width="2" stroke-linecap="round" />
-              <g transform="translate(16, 22)">
-                <path d="M10 38 C10 22 20 16 30 20 L44 38 C56 40 76 38 94 46 C98 48 96 54 88 56 H14 C10 56 8 48 10 38 Z"
-                  fill="#E8DAC8" stroke="#C7B6A0" stroke-width="1.2" stroke-linejoin="round" />
-                <line x1="14" y1="56" x2="90" y2="56" stroke="#A69580" stroke-width="2" stroke-linecap="round" />
-              </g>
-            </g>
-            <!-- Black Mini Top-Handle Handbag with Gold Clasp -->
-            <g transform="translate(130, -4)">
-              <path d="M24 28 C24 8 56 8 56 28" fill="none" stroke="#222225" stroke-width="4.5" stroke-linecap="round" />
-              <path d="M10 28 H70 L74 84 Q74 90 68 90 H12 Q6 90 6 84 Z" fill="#222225" stroke="#3F3F46" stroke-width="1.2" stroke-linejoin="round" />
-              <path d="M10 36 L40 56 L70 36" fill="none" stroke="#52525B" stroke-width="1.3" />
-              <rect x="35" y="51" width="10" height="7" rx="2" fill="#EAB308" stroke="#A16207" stroke-width="0.8" />
-            </g>
-            <!-- Slim Gold Women's Watch -->
-            <g transform="translate(218, 6)">
-              <rect x="13" y="4" width="10" height="24" rx="3" fill="#D4AF37" stroke="#A16207" stroke-width="0.9" />
-              <rect x="13" y="54" width="10" height="26" rx="3" fill="#D4AF37" stroke="#A16207" stroke-width="0.9" />
-              <circle cx="18" cy="41" r="13.5" fill="#FEF9C3" stroke="#D4AF37" stroke-width="2" />
-              <circle cx="18" cy="41" r="10.5" fill="#FFFFFF" />
-              <line x1="18" y1="41" x2="18" y2="34" stroke="#1E293B" stroke-width="1.5" stroke-linecap="round" />
-              <line x1="18" y1="41" x2="23" y2="43" stroke="#475569" stroke-width="1.2" stroke-linecap="round" />
-              <circle cx="18" cy="41" r="1.4" fill="#1E293B" />
-            </g>
-          </g>
-        `;
-      }
-
-      // Clean 3-color Atino mini palette bar at bottom-left
-      const miniBarColors = [jacket, mid, bottom];
-      const miniBarSvg = `
-        <g transform="translate(28, 338)">
-          ${miniBarColors.map((c, idx) => `
-            <rect x="${idx * 42}" y="0" width="36" height="6" rx="3" fill="${c.hex}"
-              stroke="${ColorFitService.isLightColor(c.hex) ? 'rgba(15,23,42,0.18)' : 'none'}" stroke-width="0.8" />
-          `).join('')}
-        </g>
-      `;
-
-      svgBox.innerHTML = `
-        <svg viewBox="0 0 500 374" class="w-full h-auto block select-none" role="img"
-          aria-label="Phối đồ ${isWomen ? 'Nữ' : 'Nam'}: Áo khoác ${escapeHtml(jacket.name)}, Áo trong ${escapeHtml(mid.name)}, ${isWomen ? 'Chân váy' : 'Quần'} ${escapeHtml(bottom.name)}">
-          ${sharedDefs}
-          ${jacketSvg}
-          ${midSvg}
-          ${bottomSvg}
-          ${accessoriesSvg}
-          ${miniBarSvg}
-        </svg>
-      `;
+      MANNEQUIN_SLIDES.forEach(slide => {
+        loadMannequinImage(slide)
+          .then(entry => paintMannequinSlide(slide, entry, pHex, sHex))
+          .catch(() => {
+            const loader = document.getElementById(`mannequin-loader-${slide.id}`);
+            if (loader) loader.textContent = 'Không tải được ảnh mẫu';
+          });
+      });
     }
 
     function closePaletteSheet(pushUrl = true) {
