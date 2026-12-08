@@ -38,6 +38,11 @@
     content="Trợ lý phối màu trang phục khi mua sắm. Tra cứu nhanh 86 sắc màu và 646 bảng phối chuẩn theo lý thuyết màu sắc.">
   <meta name="twitter:image" content="assets/og-image.jpg">
 
+  <!-- Preload all 3 mannequin images immediately on Home load -->
+  <link rel="preload" as="image" href="assets/mannequin/dress-jacket.webp?v=6" type="image/webp">
+  <link rel="preload" as="image" href="assets/mannequin/shirt-jeans.webp?v=6" type="image/webp">
+  <link rel="preload" as="image" href="assets/mannequin/sweatshirt-skirt.webp?v=6" type="image/webp">
+
   <!-- Favicons & App Icons -->
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -2041,6 +2046,7 @@
     ];
 
     const mannequinImageCache = {};
+    const mannequinLoadPromises = {};
     let mannequinScrollTimer = null;
 
     function selectSheetLayer(layerKey) {
@@ -2317,7 +2323,10 @@
       if (mannequinImageCache[slide.id]) {
         return Promise.resolve(mannequinImageCache[slide.id]);
       }
-      return new Promise((resolve, reject) => {
+      if (mannequinLoadPromises[slide.id]) {
+        return mannequinLoadPromises[slide.id];
+      }
+      const p = new Promise((resolve, reject) => {
         const img = new Image();
         img.onload = () => {
           const w = 800;
@@ -2446,10 +2455,22 @@
 
           const entry = { w, h, src, mask0, mask1, nearBg, refL0, refL1 };
           mannequinImageCache[slide.id] = entry;
+          delete mannequinLoadPromises[slide.id];
           resolve(entry);
         };
-        img.onerror = reject;
+        img.onerror = (err) => {
+          delete mannequinLoadPromises[slide.id];
+          reject(err);
+        };
         img.src = slide.src;
+      });
+      mannequinLoadPromises[slide.id] = p;
+      return p;
+    }
+
+    function preloadAllMannequinImages() {
+      MANNEQUIN_SLIDES.forEach(slide => {
+        loadMannequinImage(slide).catch(() => {});
       });
     }
 
@@ -3031,6 +3052,7 @@
       renderHomeIdle();
       applyFromUrl();
       revealAppAfterReady();
+      preloadAllMannequinImages();
     });
   </script>
 </body>
