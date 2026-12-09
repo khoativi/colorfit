@@ -1,25 +1,40 @@
 {
+  "id": "./",
   "name": "ColorFit — Phối Màu Mua Sắm",
   "short_name": "ColorFit",
   "description": "Trợ lý phối màu trang phục khi mua sắm. Tra cứu nhanh 86 sắc màu và 646 bảng phối chuẩn theo lý thuyết màu sắc.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "background_color": "#F8F9FD",
   "theme_color": "#1e1b4b",
   "lang": "vi",
+  "categories": ["lifestyle", "shopping"],
   "icons": [
     {
       "src": "assets/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "assets/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
