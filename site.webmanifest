@@ -7,8 +7,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#F8F9FD",
-  "theme_color": "#1e1b4b",
+  "background_color": "#f8f5ef",
+  "theme_color": "#f8f5ef",
   "lang": "vi",
   "categories": ["lifestyle", "shopping"],
   "icons": [

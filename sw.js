@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'colorfit-v1';
+const CACHE_VERSION = 'colorfit-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -7,6 +7,9 @@ const CORE_ASSETS = [
   './colorfit-service.js',
   './site.webmanifest',
   './favicon.ico',
+  './assets/favicon.svg',
+  './assets/favicon-16x16.png',
+  './assets/favicon-32x32.png',
   './assets/icon-192.png',
   './assets/icon-512.png',
   './assets/apple-touch-icon.png',

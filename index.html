@@ -29,7 +29,7 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="ColorFit — Trợ lý phối màu mua sắm với 86 sắc màu và 646 bảng phối chuẩn">
+  <meta property="og:image:alt" content="ColorFit — Phối màu trang phục, với dải màu từ kem đến đỏ rượu">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
@@ -56,13 +56,13 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="ColorFit">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="theme-color" content="#1e1b4b">
+  <meta name="theme-color" content="#f8f5ef">
   <meta name="format-detection" content="telephone=no">
 
-  <!-- Google Fonts: Plus Jakarta Sans + Material Symbols Outlined -->
+  <!-- Google Fonts: Be Vietnam Pro + Material Symbols Outlined -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap"
     rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,300..600,0..1,0&display=swap"
     rel="stylesheet">
@@ -81,14 +81,24 @@
         },
         extend: {
           colors: {
-            'on-surface': '#0f172a',
-            'on-surface-variant': '#475569',
-            'brand-ink': '#1e1b4b',
-            'brand-accent': '#4f46e5',
-            'brand-soft': '#eef2ff'
+            'on-surface': '#29231f',
+            'on-surface-variant': '#665851',
+            'brand-ink': '#41252c',
+            'brand-accent': '#763d4d',
+            'brand-soft': '#f3e9e9',
+            indigo: {
+              50: '#f5eeee', 100: '#eee1e3', 200: '#e4cdd2', 300: '#ceabb4',
+              400: '#a97584', 500: '#8c4b60', 600: '#763d4d', 700: '#6a3545',
+              800: '#532936', 900: '#44222d', 950: '#321922'
+            },
+            slate: {
+              50: '#faf8f5', 100: '#f1ece6', 200: '#e7dfd6', 300: '#d6c9bd',
+              400: '#a19489', 500: '#716258', 600: '#665851', 700: '#50453e',
+              800: '#3d342e', 900: '#29231f', 950: '#1d1714'
+            }
           },
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            sans: ['"Be Vietnam Pro"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
           }
         }
       }
@@ -97,6 +107,12 @@
 
   <style>
     :root {
+      --canvas: #f8f5ef;
+      --surface: #fffdfa;
+      --ink: #29231f;
+      --wine: #763d4d;
+      --line: #e1d8ce;
+      --display-font: 'Playfair Display', Georgia, serif;
       --sat: env(safe-area-inset-top, 0px);
       --sab: env(safe-area-inset-bottom, 0px);
       --keyboard-height: 0px;
@@ -112,9 +128,9 @@
       overflow-x: hidden;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      background-color: #f6f4f0;
-      color: #0f172a;
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--canvas);
+      color: var(--ink);
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 16px;
       -webkit-font-smoothing: antialiased;
     }
@@ -158,11 +174,9 @@
     }
 
     .glass-card {
-      background-color: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      box-shadow: 0 8px 30px -6px rgba(30, 27, 75, 0.08), 0 2px 8px -2px rgba(15, 23, 42, 0.04);
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 18px rgba(41, 35, 31, 0.035);
     }
 
     .swatch-inset {
@@ -170,7 +184,7 @@
     }
 
     .brand-gradient {
-      background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 55%, #4f46e5 100%);
+      background: var(--wine);
     }
 
     .material-symbols-outlined {
@@ -238,8 +252,8 @@
       align-items: center;
       justify-content: center;
       gap: 16px;
-      background: linear-gradient(135deg, #f4f0ff 0%, #faf9fe 52%, #eef2ff 100%);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--canvas);
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       transition: opacity 0.28s ease, visibility 0.28s ease;
     }
 
@@ -249,39 +263,9 @@
       pointer-events: none;
     }
 
-    .splash-logo-box {
-      width: 60px;
-      height: 60px;
-      border-radius: 18px;
-      background: #ffffff;
-      border: 1px solid #e0e7ff;
-      box-shadow: 0 12px 32px rgba(30, 27, 75, 0.10);
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
-      padding: 11px;
-      box-sizing: border-box;
-    }
-
-    .splash-dot {
-      border-radius: 9999px;
-      animation: splashDotPulse 1.15s ease-in-out infinite;
-    }
-
-    .splash-dot-1 { background: #312e81; animation-delay: 0s; }
-    .splash-dot-2 { background: #ea580c; animation-delay: 0.14s; }
-    .splash-dot-3 { background: #059669; animation-delay: 0.28s; }
-    .splash-dot-4 { background: #d9c49b; animation-delay: 0.42s; }
-
-    @keyframes splashDotPulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(0.76); opacity: 0.65; }
-    }
-
     .splash-title {
-      font-size: 18px;
-      font-weight: 800;
-      color: #1e1b4b;
+      font: 600 1.375rem/1.2 var(--display-font);
+      color: var(--wine);
       letter-spacing: -0.01em;
       line-height: 1.2;
     }
@@ -289,7 +273,7 @@
     .splash-sub {
       font-size: 13px;
       font-weight: 600;
-      color: #64748b;
+      color: #665851;
       margin-top: 2px;
     }
 
@@ -297,7 +281,7 @@
       width: 148px;
       height: 4px;
       border-radius: 9999px;
-      background: #e2e8f0;
+      background: var(--line);
       overflow: hidden;
     }
 
@@ -305,13 +289,305 @@
       width: 45%;
       height: 100%;
       border-radius: 9999px;
-      background: linear-gradient(90deg, #1e1b4b 0%, #4f46e5 100%);
+      background: var(--wine);
       animation: splashBarSlide 1.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
     }
 
     @keyframes splashBarSlide {
       0% { transform: translateX(-110%); }
       100% { transform: translateX(260%); }
+    }
+
+    .app-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+    }
+
+    .brand-wordmark {
+      font: 600 1.55rem/1 var(--display-font);
+      letter-spacing: -0.045em;
+    }
+
+    #main-inner-container {
+      justify-content: flex-start;
+    }
+
+    .color-workspace {
+      position: relative;
+      border-radius: 20px;
+    }
+
+    .color-workspace:has(#idle-intro-block:not(.hidden)) {
+      padding: clamp(20px, 4.3vw, 56px);
+      background: #eee4d9;
+      border: 1px solid #e5dacd;
+    }
+
+    .intro-copy {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 22px;
+    }
+
+    .intro-copy h1 {
+      margin: 0;
+      font: 600 clamp(2.35rem, 6vw, 5.25rem)/1.09 var(--display-font);
+      letter-spacing: -0.052em;
+    }
+
+    .intro-copy em {
+      display: block;
+      color: var(--wine);
+      font-weight: 500;
+    }
+
+    .intro-copy p {
+      max-width: 36ch;
+      margin-top: 16px;
+      color: #50453e;
+      font-size: 0.9375rem;
+      line-height: 1.65;
+    }
+
+    .hero-palette {
+      display: none;
+    }
+
+    .color-search {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      box-shadow: 0 4px 14px rgba(41, 35, 31, 0.055);
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .color-search:focus-within {
+      border-color: var(--wine);
+      box-shadow: 0 0 0 3px rgba(118, 61, 77, 0.17);
+    }
+
+    .color-search input {
+      appearance: none;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      padding-left: 0;
+    }
+
+    .color-search input:focus {
+      box-shadow: none;
+    }
+
+    .color-search button {
+      border-radius: 10px;
+    }
+
+    #search-clear-btn {
+      width: 44px;
+      height: 44px;
+    }
+
+    #home-idle-state:not(.hidden) {
+      display: grid;
+      gap: 32px;
+    }
+
+    .collection-title {
+      margin: 0;
+      font: 600 clamp(1.45rem, 3.4vw, 2rem)/1.2 var(--display-font);
+      letter-spacing: -0.025em;
+    }
+
+    .results-title {
+      padding: 10px 0 2px;
+    }
+
+    .popular-colors-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .popular-color {
+      min-width: 0;
+      padding: 5px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .popular-color:hover {
+      border-color: var(--wine);
+      box-shadow: 0 5px 20px rgba(41, 35, 31, 0.08);
+    }
+
+    .popular-color-swatch {
+      display: block;
+      width: 100%;
+      height: clamp(36px, 6vw, 72px);
+      border-radius: 7px;
+    }
+
+    .popular-color-name {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 8px 5px 4px;
+      color: var(--ink);
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+
+    .popular-color-name .material-symbols-outlined {
+      color: var(--wine);
+      font-size: 15px;
+    }
+
+    .anchor-card,
+    .harmony-card {
+      border-radius: 15px;
+    }
+
+    .harmony-title {
+      font: 600 clamp(1.05rem, 2.3vw, 1.35rem)/1.2 var(--display-font);
+    }
+
+    .sheet-choice {
+      position: relative;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .sheet-choice:hover {
+      border-color: #716258;
+    }
+
+    .sheet-choice[aria-pressed="true"] {
+      border-color: var(--ink);
+      box-shadow: inset 0 0 0 1px var(--ink);
+    }
+
+    .sheet-layer-choice[aria-pressed="true"] {
+      background: #f1ece6;
+    }
+
+    .sheet-choice-check {
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: 12px;
+      visibility: hidden;
+    }
+
+    .sheet-choice[aria-pressed="true"] .sheet-choice-check {
+      visibility: visible;
+    }
+
+    .sheet-swatch-choice .sheet-choice-check {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+    }
+
+    .sheet-swatch-role {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    #palette-sheet-title,
+    #saved-sheet-backdrop h2 {
+      font-family: var(--display-font);
+      font-weight: 600;
+    }
+
+    button:focus-visible,
+    [role="button"]:focus-visible {
+      outline: 2px solid var(--wine);
+      outline-offset: 3px;
+    }
+
+    #anchor-summary-card button:focus-visible {
+      outline: 2px solid white;
+      outline-offset: -4px;
+      box-shadow: inset 0 0 0 6px var(--wine);
+    }
+
+    @media (min-width: 640px) {
+      .popular-colors-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .color-workspace:has(#idle-intro-block:not(.hidden)) {
+        padding-right: 43%;
+      }
+
+      .hero-palette {
+        position: absolute;
+        top: 12%;
+        right: 5%;
+        bottom: 12%;
+        display: flex;
+        width: 33%;
+        padding: 8px;
+        gap: 4px;
+        border: 1px solid rgba(74, 51, 44, 0.15);
+        border-radius: 14px;
+        background: #f8efe7;
+        box-shadow: 0 18px 35px rgba(67, 44, 35, 0.12);
+        transform: rotate(-7deg);
+      }
+
+      .hero-palette span {
+        flex: 1;
+        border-radius: 6px;
+        background-color: var(--tone);
+        background-image:
+          repeating-linear-gradient(112deg, transparent 0 2px, rgba(255, 255, 255, 0.045) 2px 3px),
+          repeating-linear-gradient(23deg, transparent 0 2px, rgba(35, 25, 20, 0.055) 2px 3px),
+          linear-gradient(145deg, rgba(255, 255, 255, 0.16), transparent 60%, rgba(31, 20, 15, 0.14));
+        box-shadow: inset 0 0 0 1px rgba(41, 35, 31, 0.08);
+      }
+
+      .hero-palette span:nth-child(1) { --tone: #ede0c8; }
+      .hero-palette span:nth-child(2) { --tone: #bf9b79; }
+      .hero-palette span:nth-child(3) { --tone: #a26555; }
+      .hero-palette span:nth-child(4) { --tone: #692e3c; }
+      .hero-palette span:nth-child(5) { --tone: #302a2a; }
+    }
+
+    @media (min-width: 1024px) {
+      .popular-colors-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-view-in,
+      .animate-sheet-up,
+      #app-splash-loader *,
+      .tap-press,
+      .color-search {
+        animation: none !important;
+        transition: none !important;
+      }
     }
   </style>
 </head>
@@ -320,12 +596,7 @@
 
   <!-- ==================== INITIAL SPLASH LOADER ==================== -->
   <div id="app-splash-loader" role="status" aria-live="polite" aria-label="Đang tải ColorFit">
-    <div class="splash-logo-box" aria-hidden="true">
-      <span class="splash-dot splash-dot-1"></span>
-      <span class="splash-dot splash-dot-2"></span>
-      <span class="splash-dot splash-dot-3"></span>
-      <span class="splash-dot splash-dot-4"></span>
-    </div>
+    <img src="assets/favicon.svg" width="60" height="60" alt="">
     <div style="text-align: center;">
       <div class="splash-title">ColorFit</div>
       <div class="splash-sub">Đang chuẩn bị bảng màu...</div>
@@ -338,66 +609,14 @@
   <!-- ==================== APP SHELL ==================== -->
   <div id="app-shell" class="w-full min-h-[100dvh] flex flex-col relative">
 
-    <!-- Full-Screen Ambient Background Art (Background cũ mềm mại) -->
-    <div class="fixed inset-0 overflow-hidden pointer-events-none select-none z-0">
-      <div class="absolute inset-0 bg-gradient-to-br from-[#F4F0FF] via-[#FAF9FE] to-[#EEF2FF]"></div>
-      <!-- Top-right floral lavender bloom -->
-      <svg class="absolute -top-12 -right-10 w-80 h-80 sm:w-[420px] sm:h-[420px] opacity-80" viewBox="0 0 320 320" fill="none">
-        <circle cx="210" cy="110" r="115" fill="url(#app-bloom-1)" />
-        <circle cx="255" cy="175" r="85" fill="url(#app-bloom-2)" />
-        <path d="M185 75C225 35 280 62 268 118C256 174 202 186 174 146C146 106 145 115 185 75Z" fill="#C4B5FD" fill-opacity="0.30" />
-        <path d="M225 135C265 108 305 142 292 188C279 234 232 240 206 200C180 160 185 162 225 135Z" fill="#DDD6FE" fill-opacity="0.36" />
-        <defs>
-          <radialGradient id="app-bloom-1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(210 110) rotate(90) scale(115)">
-            <stop stop-color="#C084FC" stop-opacity="0.42" />
-            <stop offset="0.65" stop-color="#DDD6FE" stop-opacity="0.18" />
-            <stop offset="1" stop-color="#FAF5FF" stop-opacity="0" />
-          </radialGradient>
-          <radialGradient id="app-bloom-2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(255 175) rotate(90) scale(85)">
-            <stop stop-color="#818CF8" stop-opacity="0.32" />
-            <stop offset="1" stop-color="#E0E7FF" stop-opacity="0" />
-          </radialGradient>
-        </defs>
-      </svg>
-      <!-- Bottom-left soft botanical wash -->
-      <svg class="absolute -bottom-16 -left-14 w-80 h-80 sm:w-[440px] sm:h-[440px] opacity-75" viewBox="0 0 320 320" fill="none">
-        <circle cx="115" cy="210" r="120" fill="url(#app-bloom-3)" />
-        <circle cx="185" cy="255" r="80" fill="url(#app-bloom-4)" />
-        <path d="M80 175C120 140 178 165 165 215C152 265 100 280 72 242C44 204 40 210 80 175Z" fill="#C7D2FE" fill-opacity="0.30" />
-        <defs>
-          <radialGradient id="app-bloom-3" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(115 210) rotate(90) scale(120)">
-            <stop stop-color="#A5B4FC" stop-opacity="0.36" />
-            <stop offset="0.65" stop-color="#E0E7FF" stop-opacity="0.16" />
-            <stop offset="1" stop-color="#F8F9FD" stop-opacity="0" />
-          </radialGradient>
-          <radialGradient id="app-bloom-4" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(185 255) rotate(90) scale(80)">
-            <stop stop-color="#F5D0FE" stop-opacity="0.30" />
-            <stop offset="1" stop-color="#FAF5FF" stop-opacity="0" />
-          </radialGradient>
-        </defs>
-      </svg>
-      <!-- Center subtle warm studio glow -->
-      <div class="absolute top-1/3 left-1/2 -translate-x-1/2 w-[520px] h-[520px] rounded-full bg-[#FEF3C7]/25 blur-3xl"></div>
-    </div>
-
-    <!-- Sticky Glass Header -->
-    <header class="sticky top-0 z-40 w-full bg-white/80 backdrop-blur-xl border-b border-white/80 shadow-[0_2px_12px_rgba(30,27,75,0.04)] pt-[var(--sat)] shrink-0">
+    <!-- App header -->
+    <header class="app-header sticky top-0 z-40 w-full pt-[var(--sat)] shrink-0">
       <div class="max-w-[1140px] mx-auto h-16 px-4 md:px-6 flex items-center justify-between gap-3">
         <!-- Brand Logo & Title (shown on Home screen) -->
         <button id="header-brand-btn" type="button" onclick="resetToHome()"
           class="flex items-center gap-3 tap-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent rounded-xl py-1">
-          <div class="w-10 h-10 rounded-xl bg-white border border-indigo-100 shadow-sm flex items-center justify-center p-1.5">
-            <div class="grid grid-cols-2 gap-1 w-full h-full">
-              <span class="rounded-full bg-[#312e81]"></span>
-              <span class="rounded-full bg-[#ea580c]"></span>
-              <span class="rounded-full bg-[#059669]"></span>
-              <span class="rounded-full bg-[#d9c49b]"></span>
-            </div>
-          </div>
-          <div class="flex flex-col text-left">
-            <span class="text-[11px] font-extrabold tracking-widest uppercase text-indigo-600 leading-none">ColorFit</span>
-            <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight tracking-tight">Phối Màu Mua Sắm</h1>
-          </div>
+          <img class="brand-mark" src="assets/favicon.svg" width="36" height="36" alt="">
+          <span class="brand-wordmark">ColorFit</span>
         </button>
 
         <!-- Back to Home Button (replaces Logo & Title on Search screen) -->
@@ -430,56 +649,58 @@
       <div id="main-inner-container"
         class="relative z-10 w-full max-w-[1140px] mx-auto px-4 md:px-6 pt-5 sm:pt-7 pb-[calc(3rem+var(--sab)+var(--keyboard-height))] flex-1 flex flex-col justify-center transition-all duration-200">
 
-        <!-- Intro Headline (Idle state) -->
-        <div id="idle-intro-block" class="text-center max-w-xl mx-auto mb-6 space-y-2">
-          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
-            Bạn đang muốn phối màu nào?
-          </h2>
-          <p class="text-base sm:text-lg text-slate-600 font-medium">
-            Nhập tên món đồ hoặc màu sắc để xem ngay các dãy màu phối chuẩn quanh màu của bạn
-          </p>
-        </div>
-
-        <!-- Search Capsule + Live Suggestions -->
-        <div id="search-box-wrapper" class="w-full max-w-2xl mx-auto relative z-30">
-          <form onsubmit="event.preventDefault(); handleSearchSubmit();"
-            class="relative flex items-center w-full bg-white/95 backdrop-blur-md rounded-full p-1.5 pl-4 border border-indigo-100 focus-within:border-indigo-500 focus-within:ring-4 focus-within:ring-indigo-500/15 shadow-[0_6px_24px_rgba(30,27,75,0.08)] transition-all">
-            <input id="search-input" type="search" enterkeyhint="search" autocomplete="off"
-              aria-label="Tìm kiếm màu sắc trang phục"
-              placeholder="VD: áo sơ mi màu be, xanh navy, đỏ rượu..."
-              oninput="handleSearchInput(this.value)"
-              onfocus="handleSearchFocus()"
-              class="w-full h-11 bg-transparent text-base sm:text-lg font-bold text-slate-900 placeholder:text-slate-400 placeholder:font-medium focus:outline-none pr-2" />
-            <button id="search-clear-btn" type="button" onclick="clearSearchInput()" aria-label="Xóa tìm kiếm"
-              class="hidden w-9 h-9 rounded-full hover:bg-slate-100 text-slate-500 flex items-center justify-center shrink-0 mr-1 tap-press">
-              <span class="material-symbols-outlined text-[20px]">close</span>
-            </button>
-            <button id="search-camera-btn" type="button" onclick="triggerPhotoColorPicker()"
-              aria-label="Chụp hoặc chọn ảnh để nhận diện màu"
-              title="Chụp hoặc chọn ảnh để tìm màu"
-              class="w-11 h-11 rounded-full bg-indigo-50/90 hover:bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0 mr-1.5 tap-press transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
-              <span class="material-symbols-outlined text-[22px]">photo_camera</span>
-            </button>
-            <input id="photo-color-input" type="file" accept="image/*" class="hidden" onchange="handlePhotoFileChange(event)" />
-            <button type="submit" aria-label="Tìm màu" title="Tìm màu"
-              class="w-11 h-11 rounded-full brand-gradient text-white shrink-0 inline-flex items-center justify-center shadow-md shadow-indigo-500/25 hover:opacity-95 tap-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
-              <span class="material-symbols-outlined text-[22px]">search</span>
-            </button>
-          </form>
-
-          <!-- Live Suggestions Dropdown (solid white, auto-sized above virtual keyboard) -->
-          <div id="search-suggestions"
-            class="hidden native-scroll-view overscroll-contain absolute left-0 right-0 top-[calc(100%+8px)] bg-white border border-slate-200 rounded-2xl shadow-[0_18px_42px_rgba(15,23,42,0.18)] overflow-y-auto z-50"
-            style="background-color: #ffffff; max-height: 360px;">
+        <div class="color-workspace">
+          <div id="idle-intro-block">
+            <div class="intro-copy">
+              <h1>Phối màu <em>trang phục.</em></h1>
+              <p>Nhập tên món đồ, tên màu hoặc chọn ảnh để tìm những màu hợp với trang phục của bạn.</p>
+            </div>
+            <div class="hero-palette" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
           </div>
+
+          <div id="search-box-wrapper" class="w-full relative z-30">
+            <form onsubmit="event.preventDefault(); handleSearchSubmit();"
+              class="color-search relative flex items-center w-full p-1.5 pl-4">
+              <input id="search-input" type="search" enterkeyhint="search" autocomplete="off"
+                aria-label="Tìm kiếm màu sắc trang phục"
+                placeholder="Ví dụ: áo màu be"
+                oninput="handleSearchInput(this.value)"
+                onfocus="handleSearchFocus()"
+                class="min-w-0 w-full h-11 bg-transparent text-base text-slate-900 placeholder:text-slate-500 focus:outline-none pr-2" />
+              <button id="search-clear-btn" type="button" onclick="clearSearchInput()" aria-label="Xóa tìm kiếm"
+                class="hidden w-9 h-9 rounded-full hover:bg-slate-100 text-slate-500 flex items-center justify-center shrink-0 mr-1 tap-press">
+                <span class="material-symbols-outlined text-[20px]">close</span>
+              </button>
+              <button id="search-camera-btn" type="button" onclick="triggerPhotoColorPicker()"
+                aria-label="Chụp hoặc chọn ảnh để nhận diện màu"
+                title="Chụp hoặc chọn ảnh để tìm màu"
+                class="w-11 h-11 rounded-full bg-indigo-50/90 hover:bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0 mr-1.5 tap-press transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
+                <span class="material-symbols-outlined text-[22px]">photo_camera</span>
+              </button>
+              <input id="photo-color-input" type="file" accept="image/*" class="hidden" onchange="handlePhotoFileChange(event)" />
+              <button type="submit" aria-label="Tìm màu" title="Tìm màu"
+                class="w-11 h-11 rounded-full brand-gradient text-white shrink-0 inline-flex items-center justify-center hover:opacity-90 tap-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
+                <span class="material-symbols-outlined text-[22px]">search</span>
+              </button>
+            </form>
+
+            <!-- Live Suggestions Dropdown (solid white, auto-sized above virtual keyboard) -->
+            <div id="search-suggestions"
+              class="hidden native-scroll-view overscroll-contain absolute left-0 right-0 top-[calc(100%+8px)] bg-white border border-slate-200 rounded-2xl shadow-[0_18px_42px_rgba(15,23,42,0.18)] overflow-y-auto z-50"
+              style="background-color: #ffffff; max-height: 360px;">
+            </div>
+          </div>
+
         </div>
 
         <!-- ==================== IDLE / HOME STATE ==================== -->
-        <section id="home-idle-state" class="w-full max-w-2xl mx-auto mt-7 space-y-6 animate-view-in">
+        <section id="home-idle-state" class="w-full mt-8 animate-view-in">
           <!-- Recently Selected Colors -->
           <div id="recent-colors-section" class="hidden space-y-3">
             <div class="flex items-center justify-between px-1">
-              <span class="text-sm font-extrabold uppercase tracking-wider text-slate-600">Màu vừa xem</span>
+              <h2 class="collection-title">Màu vừa xem</h2>
               <button type="button" onclick="clearRecentColors()"
                 class="text-sm font-bold text-slate-500 hover:text-rose-600 px-2 py-1 rounded-lg tap-press">
                 Xóa tất cả
@@ -491,15 +712,14 @@
           <!-- Popular Colors -->
           <div class="space-y-3">
             <div class="flex items-center justify-between px-1">
-              <span class="text-sm font-extrabold uppercase tracking-wider text-slate-600">Màu phổ biến khi mua sắm</span>
-              <span class="text-xs sm:text-sm font-semibold text-slate-500">Chạm để phối màu</span>
+              <h2 class="collection-title">Màu phổ biến</h2>
             </div>
-            <div id="popular-colors-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+            <div id="popular-colors-grid" class="popular-colors-grid"></div>
           </div>
 
           <!-- 12 Color Families Explorer -->
           <div class="space-y-3">
-            <span class="text-sm font-extrabold uppercase tracking-wider text-slate-600 px-1 block">Khám phá theo 12 họ màu</span>
+            <h2 class="collection-title px-1">Khám phá theo họ màu</h2>
             <div id="family-explorer-chips" class="flex flex-wrap items-center gap-2.5"></div>
           </div>
         </section>
@@ -509,7 +729,9 @@
           <!-- 1. Compact Active Color Summary Card -->
           <div id="anchor-summary-card"></div>
 
-          <!-- 2. Optional Section Header (compact) -->
+          <h2 class="collection-title results-title">Gợi ý phối màu</h2>
+
+          <!-- Optional wheel panel -->
           <div id="color-wheel-panel" class="w-full hidden"></div>
 
           <!-- 3. Compact 5-Wheel Grid (1-col tight horizontal cards on mobile, 2-col on desktop) -->
@@ -546,11 +768,11 @@
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button id="sheet-save-btn" type="button" onclick="toggleSaveOpenPalette()" aria-label="Lưu bảng màu"
-              class="w-9 h-9 rounded-full bg-slate-100 hover:bg-indigo-50 text-slate-700 flex items-center justify-center tap-press transition-colors">
+              class="w-11 h-11 rounded-full bg-slate-100 hover:bg-indigo-50 text-slate-700 flex items-center justify-center tap-press transition-colors">
               <span id="sheet-save-icon" class="material-symbols-outlined text-[20px]">bookmark</span>
             </button>
             <button type="button" onclick="closePaletteSheet()" aria-label="Đóng chi tiết bảng màu"
-              class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center tap-press">
+              class="w-11 h-11 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center tap-press">
               <span class="material-symbols-outlined text-[20px]">close</span>
             </button>
           </div>
@@ -606,7 +828,7 @@
             </div>
           </div>
           <button type="button" onclick="closePwaInstallGuide()" aria-label="Đóng"
-            class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center tap-press shrink-0">
+            class="w-11 h-11 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center tap-press shrink-0">
             <span class="material-symbols-outlined text-[20px]">close</span>
           </button>
         </div>
@@ -795,6 +1017,53 @@
       'complementary': 'Tương phản',
       'triadic': 'Bộ ba',
       'split-complementary': 'Đối tách lập'
+    };
+
+    const HARMONY_EXPLANATIONS = {
+      monochromatic: {
+        definition: 'Phối các sắc độ sáng và đậm của cùng một màu để tổng thể hài hòa mà vẫn có chiều sâu.',
+        example: 'Áo xanh lam nhạt, quần xanh lam đậm và túi xanh lam vừa.'
+      },
+      analogous: {
+        definition: 'Phối hai hoặc ba màu nằm cạnh nhau trên vòng màu để chuyển từ màu này sang màu kia một cách nhẹ nhàng.',
+        example: 'Áo xanh lá, chân váy xanh cổ vịt và túi xanh lam.'
+      },
+      complementary: {
+        definition: 'Phối hai màu nằm đối diện nhau trên vòng màu. Dùng một màu cho món đồ chính và màu kia cho phụ kiện để tạo điểm nhấn.',
+        example: 'Váy xanh dương và túi cam.'
+      },
+      triadic: {
+        definition: 'Phối ba màu cách đều nhau trên vòng màu. Có thể chọn một màu chủ đạo và dùng hai màu còn lại ở các chi tiết nhỏ hơn.',
+        example: 'Váy xanh dương, túi đỏ và khuyên tai vàng.'
+      },
+      'split-complementary': {
+        definition: 'Chọn một màu chính, tìm màu đối diện trên vòng màu, rồi lấy hai màu nằm ngay hai bên màu đối diện đó.',
+        example: 'Đầm xanh dương, túi đỏ cam và khăn vàng cam.'
+      },
+      neutral: {
+        definition: 'Dùng các màu trung tính như trắng, xám, be hoặc đen để làm nền cho màu chính của bộ đồ.',
+        example: 'Áo đỏ rượu, quần be và giày đen.'
+      },
+      tonal: {
+        definition: 'Chọn các màu có độ sáng và độ dịu gần nhau để bộ đồ chuyển màu nhẹ nhàng.',
+        example: 'Áo hồng phấn, quần kem và túi xám nhạt.'
+      },
+      accent: {
+        definition: 'Dùng màu nền dễ phối cho phần lớn bộ đồ rồi thêm một màu nổi bật ở phụ kiện hoặc một chi tiết nhỏ.',
+        example: 'Áo trắng, quần xám và túi đỏ tươi.'
+      },
+      pastel: {
+        definition: 'Kết hợp các sắc màu sáng, dịu để bộ đồ có cảm giác nhẹ nhàng.',
+        example: 'Áo xanh bạc hà, chân váy hồng phấn và túi tím oải hương nhạt.'
+      },
+      'earth-tone': {
+        definition: 'Kết hợp các màu gợi đến đất, gỗ và cây cỏ, chẳng hạn nâu, cam đất, be và xanh ô liu.',
+        example: 'Áo cam đất, quần be và túi nâu.'
+      },
+      'color-blocking': {
+        definition: 'Đặt các mảng màu rõ và tương phản cạnh nhau. Mỗi món đồ trơn có thể tạo thành một mảng màu.',
+        example: 'Áo xanh dương đậm và quần cam.'
+      }
     };
 
     function getSimpleGroupId(groupId) {
@@ -1212,7 +1481,6 @@
       }
       try { localStorage.setItem(SAVED_PALETTES_KEY, JSON.stringify(list.slice(0, 30))); } catch {}
       updateSavedCountBadge();
-      if (state.queryResult) renderPaletteGroups();
     }
 
     function updateSavedCountBadge() {
@@ -1470,11 +1738,12 @@
       if (popGrid) {
         popGrid.innerHTML = ColorFitService.getPopularColors().map(c => `
           <button type="button" onclick="selectAnchorColor('${c.id}', '')"
-            class="min-h-[56px] glass-card hover:border-indigo-400 rounded-2xl p-3 flex items-center gap-3 text-left tap-press">
-            <span class="w-9 h-9 rounded-xl swatch-inset shrink-0" style="background-color: ${c.hex};"></span>
-            <div class="min-w-0">
-              <div class="text-sm sm:text-[15px] font-extrabold text-slate-900 break-words leading-snug">${escapeHtml(c.name)}</div>
-            </div>
+            class="popular-color tap-press">
+            <span class="popular-color-swatch swatch-inset" style="background-color: ${c.hex};"></span>
+            <span class="popular-color-name">
+              <span>${escapeHtml(c.name)}</span>
+              <span class="material-symbols-outlined" aria-hidden="true">north_east</span>
+            </span>
           </button>
         `).join('');
       }
@@ -1567,7 +1836,7 @@
       const siblings = family ? ColorFitService.getFamilyColors(family.id) : [];
 
       el.innerHTML = `
-        <section class="w-full glass-card rounded-2xl sm:rounded-3xl p-3 sm:p-4 space-y-2.5">
+        <section class="anchor-card w-full glass-card p-4 sm:p-5 space-y-2.5">
           <!-- Compact Single-Row Anchor Header -->
           <div class="flex items-center gap-3">
             <div
@@ -1580,7 +1849,7 @@
 
             <div class="flex-1 min-w-0">
               <div class="flex items-center gap-2 flex-wrap">
-                <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900 leading-tight tracking-tight break-words">${escapeHtml(anchor.name)}</h2>
+                <h2 class="collection-title text-slate-900 leading-tight break-words">${escapeHtml(anchor.name)}</h2>
                 ${state.matchedGarment ? `<span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full brand-gradient text-white">${escapeHtml(state.matchedGarment)}</span>` : ''}
               </div>
               <div class="flex items-center gap-1.5 flex-wrap mt-0.5 text-xs font-semibold text-slate-500">
@@ -1652,13 +1921,12 @@
 
       // Render 5 Compact Horizontal Wheel Cards (3–4 cards visible at once on mobile!)
       listEl.innerHTML = wheelCards.map(card => {
-        const saved = card.isSavedBacked && isPaletteSaved(card.paletteId);
         const activeColors = [anchor, ...card.recommendedColors];
         return `
           <article onclick="openWheelCardDetail('${anchor.id}', '${card.harmonyId}')"
             role="button" tabindex="0"
             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWheelCardDetail('${anchor.id}', '${card.harmonyId}');}"
-            class="w-full glass-card hover:border-indigo-300 rounded-2xl sm:rounded-3xl p-3 sm:p-4 transition-all cursor-pointer flex items-center gap-3.5 sm:gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
+            class="harmony-card w-full glass-card hover:border-indigo-300 p-3 sm:p-4 transition-all cursor-pointer flex items-center gap-3.5 sm:gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
 
             <!-- Left: Prominent Popped-Wedge Color Wheel -->
             <div class="shrink-0">
@@ -1667,25 +1935,9 @@
 
             <!-- Right: Title + Compact Active Color Pills (max 2–3 colors) -->
             <div class="min-w-0 flex-1 flex flex-col justify-between gap-2.5">
-              <div class="flex items-start justify-between gap-1.5">
-                <div class="min-w-0">
-                  <div class="flex items-center gap-1.5 flex-wrap">
-                    <h4 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">${escapeHtml(card.name)}</h4>
-                    <span class="text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">${escapeHtml(card.nameEn)}</span>
-                  </div>
-                </div>
-                <div class="flex items-center gap-1 shrink-0">
-                  ${card.isSavedBacked ? `
-                    <button type="button" onclick="toggleSavePalette(event, '${card.paletteId}')"
-                      aria-label="${saved ? 'Bỏ lưu bảng màu' : 'Lưu bảng màu'}"
-                      class="w-8 h-8 rounded-full bg-slate-100/90 hover:bg-indigo-50 flex items-center justify-center text-slate-700 tap-press shrink-0">
-                      <span class="material-symbols-outlined text-[18px] ${saved ? 'filled text-indigo-600' : ''}">bookmark</span>
-                    </button>
-                  ` : ''}
-                  <span class="w-7 h-7 rounded-full bg-indigo-50/80 text-indigo-600 flex items-center justify-center">
-                    <span class="material-symbols-outlined text-[17px]">chevron_right</span>
-                  </span>
-                </div>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <h4 class="harmony-title text-slate-900 leading-tight">${escapeHtml(card.name)}</h4>
+                <span class="text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">${escapeHtml(card.nameEn)}</span>
               </div>
 
               <!-- Active Color Pills (100% real fabric dots, clean white pills) -->
@@ -1775,7 +2027,6 @@
     }
 
     function renderPaletteCard(pal, isCarouselItem) {
-      const saved = isPaletteSaved(pal.paletteId);
       const showNeutralDot = pal.classification === 'color-theory';
 
       return `
@@ -1785,21 +2036,7 @@
           aria-label="Mở chi tiết bảng màu ${escapeHtml(pal.name)}"
           class="${isCarouselItem ? 'snap-start w-[calc(100vw-40px)] max-w-[460px] md:w-auto md:max-w-none shrink-0' : 'w-full'} glass-card hover:border-indigo-300 rounded-2xl p-3.5 sm:p-4 transition-all cursor-pointer flex flex-col justify-between gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
 
-          <!-- Compact Header: Title + Chi tiết pill + Bookmark -->
-          <div class="flex items-center justify-between gap-2">
-            <h4 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug min-w-0 break-words flex-1">${escapeHtml(pal.name)}</h4>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <span class="inline-flex items-center gap-0.5 px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs sm:text-sm font-extrabold">
-                <span>Chi tiết</span>
-                <span class="material-symbols-outlined text-[16px]">chevron_right</span>
-              </span>
-              <button type="button" onclick="toggleSavePalette(event, '${pal.paletteId}')"
-                aria-label="${saved ? 'Bỏ lưu bảng màu' : 'Lưu bảng màu'}"
-                class="w-9 h-9 rounded-full bg-slate-100/90 hover:bg-indigo-50 flex items-center justify-center text-slate-700 tap-press shrink-0">
-                <span class="material-symbols-outlined text-[20px] ${saved ? 'filled text-indigo-600' : ''}">bookmark</span>
-              </button>
-            </div>
-          </div>
+          <h4 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug break-words">${escapeHtml(pal.name)}</h4>
 
           <!-- Seamless Swatch Strip -->
           <div id="strip-row-${pal.paletteId}" class="w-full h-16 sm:h-[74px] rounded-xl overflow-hidden flex swatch-inset shadow-xs">
@@ -1884,6 +2121,10 @@
       const res = { relatedPalettes };
       state.openPaletteId = pal.paletteId;
       const diff = DIFFICULTY_LABELS[pal.difficulty] || DIFFICULTY_LABELS.easy;
+      const explanation = HARMONY_EXPLANATIONS[pal.groupId];
+      const harmonyName = pal.groupId === getSimpleGroupId(pal.groupId)
+        ? getSimpleGroupName(pal.groupId)
+        : pal.groupName;
 
       const metaEl = document.getElementById('sheet-palette-meta');
       const titleEl = document.getElementById('sheet-palette-title');
@@ -1892,7 +2133,7 @@
 
       if (metaEl) {
         metaEl.innerHTML = `
-          <span class="text-[11px] sm:text-xs font-extrabold px-2.5 py-0.5 rounded-full brand-gradient text-white">${escapeHtml(getSimpleGroupName(pal.groupId))}</span>
+          <span class="text-[11px] sm:text-xs font-extrabold px-2.5 py-0.5 rounded-full brand-gradient text-white">${escapeHtml(harmonyName)}</span>
           <span class="text-[11px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full border ${diff.cls}">${diff.label}</span>
         `;
       }
@@ -1977,14 +2218,18 @@
             <div class="px-4 sm:px-6 grid grid-cols-[1fr_1fr_auto] gap-1.5 items-center">
               <div id="sheet-layer-tabs" class="contents">
                 <button type="button" data-layer-key="primary" onclick="selectSheetLayer('primary')"
-                  class="min-h-[36px] px-2.5 py-1 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 tap-press transition-all">
+                  aria-pressed="false"
+                  class="sheet-choice sheet-layer-choice min-h-[36px] px-2.5 py-1 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 tap-press transition-all">
                   <span data-layer-dot class="w-3 h-3 rounded-full swatch-inset shrink-0"></span>
                   <span id="sheet-primary-label">${escapeHtml(MANNEQUIN_SLIDES[prevSlide].slots[0].label)}</span>
+                  <span class="sheet-choice-check material-symbols-outlined" aria-hidden="true">check</span>
                 </button>
                 <button type="button" data-layer-key="secondary" onclick="selectSheetLayer('secondary')"
-                  class="min-h-[36px] px-2.5 py-1 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 tap-press transition-all">
+                  aria-pressed="false"
+                  class="sheet-choice sheet-layer-choice min-h-[36px] px-2.5 py-1 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 tap-press transition-all">
                   <span data-layer-dot class="w-3 h-3 rounded-full swatch-inset shrink-0"></span>
                   <span id="sheet-secondary-label">${escapeHtml(MANNEQUIN_SLIDES[prevSlide].slots[1].label)}</span>
+                  <span class="sheet-choice-check material-symbols-outlined" aria-hidden="true">check</span>
                 </button>
               </div>
               <button type="button" onclick="rotateSheetLayers()" aria-label="Đảo màu giữa hai món đồ" title="Đảo màu"
@@ -2000,12 +2245,13 @@
           const c = it.color;
           const isAnchor = it.role === 'anchor';
           return `
-                  <button type="button" data-preview-id="${c.id}" onclick="applyColorToActiveLayer('${c.id}')"
-                    class="flex flex-col items-center gap-1 py-2 px-1.5 rounded-xl bg-white border border-slate-200/80 hover:border-indigo-300 tap-press transition-all">
+                  <button type="button" data-preview-id="${c.id}" onclick="applyColorToActiveLayer('${c.id}')" aria-pressed="false"
+                    class="sheet-choice sheet-swatch-choice flex flex-col items-center gap-1 py-2 px-1.5 rounded-xl tap-press">
+                    <span class="sheet-choice-check material-symbols-outlined" aria-hidden="true">check</span>
                     <div class="relative">
-                      <span data-swatch-ring class="block w-9 h-9 rounded-lg swatch-inset shadow-2xs transition-all" style="background-color: ${c.hex};"></span>
+                      <span class="block w-9 h-9 rounded-lg swatch-inset shadow-2xs" style="background-color: ${c.hex};"></span>
                       ${isAnchor ? `<span class="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-indigo-950 text-white text-[8px] font-extrabold flex items-center justify-center shadow-xs" title="Màu gốc">★</span>` : ''}
-                      <span data-role-pill class="hidden absolute -bottom-1.5 left-1/2 -translate-x-1/2 px-1.5 py-0.2 rounded-full text-[9px] font-extrabold leading-tight whitespace-nowrap"></span>
+                      <span data-role-pill class="sheet-swatch-role hidden absolute -bottom-1.5 left-1/2 -translate-x-1/2 px-1.5 rounded-full text-[9px] font-extrabold leading-tight whitespace-nowrap"></span>
                     </div>
                     <span class="text-[11px] font-bold text-slate-800 text-center leading-tight pt-1 break-words">${escapeHtml(c.name)}</span>
                   </button>
@@ -2029,6 +2275,15 @@
                 </div>
               ` : ''}
             </section>
+            ${explanation ? `
+              <section class="rounded-2xl bg-slate-50/90 border border-slate-200/75 p-3.5 space-y-2">
+                <h3 class="collection-title text-slate-900">${escapeHtml(harmonyName)} là gì?</h3>
+                <p class="text-sm leading-relaxed text-slate-800">${escapeHtml(explanation.definition)}</p>
+                <p class="text-sm leading-relaxed text-slate-800">
+                  <strong class="block">Ví dụ phối đồ</strong> ${escapeHtml(explanation.example)}
+                </p>
+              </section>
+            ` : ''}
           </div>
         `;
       }
@@ -2209,25 +2464,12 @@
           .filter(([, c]) => c && c.id === cid)
           .map(([k]) => shortLabels[k] || k);
 
-        const ringEl = btn.querySelector('[data-swatch-ring]');
         const pillEl = btn.querySelector('[data-role-pill]');
-
-        btn.classList.toggle('border-slate-400', isCurrent);
-        btn.classList.toggle('border-slate-200/80', !isCurrent);
-
-        if (ringEl) {
-          ringEl.classList.toggle('ring-2', isCurrent);
-          ringEl.classList.toggle('ring-offset-2', isCurrent);
-          ringEl.classList.toggle('ring-indigo-600', isCurrent);
-        }
+        btn.setAttribute('aria-pressed', String(isCurrent));
 
         if (pillEl) {
-          if (usedLayers.length > 0) {
-            pillEl.textContent = usedLayers[0];
-            pillEl.className = `absolute -bottom-1.5 left-1/2 -translate-x-1/2 px-1.5 py-0.2 rounded-full text-[9px] font-extrabold leading-tight whitespace-nowrap ${isCurrent ? 'bg-indigo-600 text-white' : 'bg-slate-700 text-white'}`;
-          } else {
-            pillEl.className = 'hidden';
-          }
+          pillEl.textContent = usedLayers[0] || '';
+          pillEl.classList.toggle('hidden', usedLayers.length === 0);
         }
       });
     }
@@ -2243,13 +2485,7 @@
           const k = btn.dataset.layerKey;
           const isAct = k === activeKey;
           const col = sp.layers[k];
-          btn.classList.toggle('bg-indigo-950', isAct);
-          btn.classList.toggle('text-white', isAct);
-          btn.classList.toggle('shadow-xs', isAct);
-          btn.classList.toggle('bg-white', !isAct);
-          btn.classList.toggle('text-slate-700', !isAct);
-          btn.classList.toggle('border', !isAct);
-          btn.classList.toggle('border-slate-200/80', !isAct);
+          btn.setAttribute('aria-pressed', String(isAct));
           const dot = btn.querySelector('[data-layer-dot]');
           if (dot && col) dot.style.backgroundColor = col.hex;
         });
@@ -2697,7 +2933,7 @@
           <div class="py-10 text-center space-y-2">
             <span class="material-symbols-outlined text-5xl text-slate-300">bookmark_border</span>
             <p class="text-base font-extrabold text-slate-900">Chưa có bảng màu nào được lưu</p>
-            <p class="text-sm text-slate-500">Chạm biểu tượng dấu trang trên bất kỳ thẻ bảng màu nào để lưu lại khi mua sắm.</p>
+            <p class="text-sm text-slate-500">Mở chi tiết một bảng màu, rồi chạm biểu tượng dấu trang để lưu.</p>
           </div>
         `;
       } else {
